@@ -134,6 +134,13 @@ export const systemDevelopmentLanding = {
     ],
     technologiesTitle: "Tecnologias que utilizamos",
   },
+  contactForm: {
+    heroLinkLabel: "Prefiro enviar uma mensagem",
+    eyebrow: "Contato",
+    title: "Conte o que você precisa",
+    description:
+      "Descreva o desafio em poucas linhas. Retornamos pelo WhatsApp, telefone ou e-mail para entender o cenário e indicar o melhor caminho.",
+  },
   finalCta: {
     title: "Vamos entender o que sua empresa precisa?",
     description:

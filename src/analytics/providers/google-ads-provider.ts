@@ -3,13 +3,14 @@ import { AnalyticsEvent } from "../events";
 import { logger } from "../logger";
 import { ensureGtag } from "./gtag";
 
-export type ContactChannel = "whatsapp" | "phone" | "email";
+export type ContactChannel = "whatsapp" | "phone" | "email" | "form";
 
 const conversionEvents = new Set<string>([
   AnalyticsEvent.GENERATE_LEAD,
   AnalyticsEvent.CONTACT,
   AnalyticsEvent.CLICK_PHONE,
   AnalyticsEvent.CLICK_EMAIL,
+  AnalyticsEvent.SUBMIT_FORM,
 ]);
 
 /**

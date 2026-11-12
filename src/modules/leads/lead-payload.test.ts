@@ -6,7 +6,7 @@ import {
   isLeadRef,
   parseAttribution,
 } from "../../analytics/attribution.ts";
-import { parseLeadPayload } from "./lead-payload.ts";
+import { isHoneypotFilled, parseLeadPayload } from "./lead-payload.ts";
 
 const now = new Date("2026-10-29T15:00:00.000Z");
 
@@ -87,4 +87,53 @@ test("parseLeadPayload recusa código inválido, canal errado ou ausência de cl
   assert.equal(parseLeadPayload([base]), null);
   assert.equal(parseLeadPayload({ ...base, consent: "talvez" })?.consent, "unknown");
   assert.equal(parseLeadPayload({ ...base, landing_path: "https://evil.example" })?.landing_path, undefined);
+});
+
+const form = {
+  ref: "NX-FRM234",
+  channel: "form",
+  name: "  Maria   Souza ",
+  email: "maria@empresa.com.br",
+  phone: "(41) 99999-0000",
+  company: "Empresa X",
+  message: "Precisamos de um sistema\r\nde pedidos.\u0007",
+  landing_path: "/desenvolvimento-de-sistemas",
+};
+
+test("parseLeadPayload aceita formulário sem click ID e limpa os textos", () => {
+  assert.deepEqual(parseLeadPayload(form), {
+    ref: "NX-FRM234",
+    channel: "form",
+    consent: "unknown",
+    name: "Maria Souza",
+    email: "maria@empresa.com.br",
+    phone: "(41) 99999-0000",
+    company: "Empresa X",
+    message: "Precisamos de um sistema\nde pedidos.",
+    landing_path: "/desenvolvimento-de-sistemas",
+  });
+  assert.equal(parseLeadPayload({ ...form, gclid: "Cj0-pago" })?.gclid, "Cj0-pago");
+});
+
+test("parseLeadPayload exige nome, mensagem e um contato válido no formulário", () => {
+  assert.equal(parseLeadPayload({ ...form, name: " " }), null);
+  assert.equal(parseLeadPayload({ ...form, message: "" }), null);
+  assert.equal(parseLeadPayload({ ...form, email: "", phone: "" }), null);
+  assert.equal(parseLeadPayload({ ...form, email: "nao-e-email" }), null);
+  assert.equal(parseLeadPayload({ ...form, phone: "abc" }), null);
+  assert.equal(parseLeadPayload({ ...form, message: "x".repeat(2001) }), null);
+  assert.ok(parseLeadPayload({ ...form, email: "" }));
+  assert.ok(parseLeadPayload({ ...form, phone: "" }));
+});
+
+test("parseLeadPayload não aceita dados de contato no canal WhatsApp", () => {
+  const payload = parseLeadPayload({ ...form, channel: "whatsapp", gclid: "abc" });
+  assert.equal(payload?.name, undefined);
+  assert.equal(payload?.message, undefined);
+});
+
+test("isHoneypotFilled detecta o campo invisível preenchido", () => {
+  assert.equal(isHoneypotFilled({ website: "http://spam" }), true);
+  assert.equal(isHoneypotFilled({ website: "" }), false);
+  assert.equal(isHoneypotFilled(form), false);
 });

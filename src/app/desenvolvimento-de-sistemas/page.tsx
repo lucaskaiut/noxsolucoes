@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/layout/footer";
 import { GoogleReviews } from "@/components/sections/google-reviews";
+import { LeadForm } from "@/components/sections/lead-form";
 import { Header } from "@/components/layout/header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -109,6 +110,13 @@ export default function SystemDevelopmentPage() {
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   {content.hero.ctaLabel}
+                </ButtonLink>
+                <ButtonLink
+                  href="#contato"
+                  variant="secondary"
+                  className="w-full sm:w-auto"
+                >
+                  {content.contactForm.heroLinkLabel}
                 </ButtonLink>
               </div>
 
@@ -321,6 +329,25 @@ export default function SystemDevelopmentPage() {
         </section>
 
         <GoogleReviews />
+
+        <section
+          id="contato"
+          aria-labelledby="contato-heading"
+          className="scroll-mt-24 bg-ice-100 py-16 sm:py-20"
+        >
+          <Container>
+            <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+              <SectionHeading
+                id="contato-heading"
+                eyebrow={content.contactForm.eyebrow}
+                title={content.contactForm.title}
+                description={content.contactForm.description}
+                align="left"
+              />
+              <LeadForm />
+            </div>
+          </Container>
+        </section>
 
         <section aria-labelledby="cta-heading" className="py-16 sm:py-20">
           <Container>

@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { parseLeadPayload } from "@/modules/leads/lead-payload";
+import { isHoneypotFilled, parseLeadPayload } from "@/modules/leads/lead-payload";
 
 const MAX_BODY_BYTES = 4096;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -37,9 +37,11 @@ function isSameOrigin(request: NextRequest): boolean {
 }
 
 /**
- * Recebe o registro de lead do navegador (clique no WhatsApp vindo de anúncio)
- * e repassa ao CMS com o token do servidor. Sempre responde rápido: falha no
- * CMS não pode atrapalhar a ida do visitante ao WhatsApp.
+ * Recebe o registro de lead do navegador e repassa ao CMS com o token do servidor.
+ * - WhatsApp (clique vindo de anúncio): enviado por beacon; falha no CMS não pode
+ *   atrapalhar a ida do visitante ao WhatsApp.
+ * - Formulário: o navegador espera a resposta e mostra erro se não for 2xx, para
+ *   o visitante tentar de novo ou usar o WhatsApp.
  */
 export async function POST(request: NextRequest): Promise<NextResponse> {
   if (!isSameOrigin(request)) {
@@ -63,6 +65,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     parsed = JSON.parse(raw);
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
+  }
+  if (isHoneypotFilled(parsed)) {
+    // Robô: finge sucesso para não ensinar a contornar o filtro.
+    return NextResponse.json({ ok: true }, { status: 202 });
   }
   const payload = parseLeadPayload(parsed);
   if (!payload) {
