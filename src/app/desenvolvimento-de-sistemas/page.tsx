@@ -83,46 +83,67 @@ export default function SystemDevelopmentPage() {
           className="pt-32 pb-16 sm:pt-36 sm:pb-20"
         >
           <Container>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-xs font-semibold tracking-wide text-brand-700 shadow-sm shadow-slate-900/5 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-600" />
-                {content.hero.eyebrow}
-              </p>
+            {/* Formulário no topo: no computador (quase todo o tráfego pago) ele
+                fica ao lado do título, sem precisar rolar a página. */}
+            <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+              <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
+                <p className="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-xs font-semibold tracking-wide text-brand-700 shadow-sm shadow-slate-900/5 backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-600" />
+                  {content.hero.eyebrow}
+                </p>
 
-              <h1
-                id="hero-heading"
-                className="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl"
-              >
-                {content.hero.title}
-              </h1>
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-                {content.hero.subtitle}
-              </p>
+                <h1
+                  id="hero-heading"
+                  className="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl"
+                >
+                  {content.hero.title}
+                </h1>
+                <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 lg:mx-0">
+                  {content.hero.subtitle}
+                </p>
 
-              <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <ButtonLink
-                  href={links.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-analytics-event="generate_lead"
-                  data-analytics-payload={whatsappPayload}
-                  className="w-full sm:w-auto"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  {content.hero.ctaLabel}
-                </ButtonLink>
-                <ButtonLink
-                  href="#contato"
-                  variant="secondary"
-                  className="w-full sm:w-auto"
-                >
-                  {content.contactForm.heroLinkLabel}
-                </ButtonLink>
+                <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+                  <ButtonLink
+                    href={links.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-analytics-event="generate_lead"
+                    data-analytics-payload={whatsappPayload}
+                    className="w-full sm:w-auto"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    {content.hero.ctaLabel}
+                  </ButtonLink>
+                  <ButtonLink
+                    href="#contato"
+                    variant="secondary"
+                    className="w-full sm:w-auto lg:hidden"
+                  >
+                    {content.contactForm.heroLinkLabel}
+                  </ButtonLink>
+                </div>
+
+                <p className="mt-6 text-sm text-slate-500">
+                  {content.hero.note}
+                </p>
               </div>
 
-              <p className="mt-6 text-sm text-slate-500">
-                {content.hero.note}
-              </p>
+              <div
+                id="contato"
+                aria-labelledby="contato-heading"
+                className="scroll-mt-24"
+              >
+                <h2
+                  id="contato-heading"
+                  className="text-xl font-semibold text-slate-900"
+                >
+                  {content.contactForm.title}
+                </h2>
+                <p className="mt-1.5 mb-5 text-sm leading-relaxed text-slate-600">
+                  {content.contactForm.description}
+                </p>
+                <LeadForm />
+              </div>
             </div>
           </Container>
         </section>
@@ -330,25 +351,6 @@ export default function SystemDevelopmentPage() {
 
         <GoogleReviews />
 
-        <section
-          id="contato"
-          aria-labelledby="contato-heading"
-          className="scroll-mt-24 bg-ice-100 py-16 sm:py-20"
-        >
-          <Container>
-            <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-              <SectionHeading
-                id="contato-heading"
-                eyebrow={content.contactForm.eyebrow}
-                title={content.contactForm.title}
-                description={content.contactForm.description}
-                align="left"
-              />
-              <LeadForm />
-            </div>
-          </Container>
-        </section>
-
         <section aria-labelledby="cta-heading" className="py-16 sm:py-20">
           <Container>
             <div className="rounded-3xl bg-slate-900 px-6 py-14 text-center shadow-xl shadow-slate-900/20 sm:px-16 sm:py-16">
@@ -362,7 +364,7 @@ export default function SystemDevelopmentPage() {
                 {content.finalCta.description}
               </p>
 
-              <div className="mt-8 flex justify-center">
+              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <ButtonLink
                   href={links.whatsapp}
                   target="_blank"
@@ -374,6 +376,12 @@ export default function SystemDevelopmentPage() {
                   <WhatsAppIcon className="h-4 w-4" />
                   {content.finalCta.buttonLabel}
                 </ButtonLink>
+                <a
+                  href="#contato"
+                  className="text-sm font-semibold text-white underline underline-offset-4 hover:text-slate-200"
+                >
+                  {content.contactForm.heroLinkLabel}
+                </a>
               </div>
             </div>
           </Container>

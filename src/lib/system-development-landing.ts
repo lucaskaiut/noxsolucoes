@@ -18,10 +18,12 @@ export interface LandingStep {
 
 export const systemDevelopmentLanding = {
   path: "/desenvolvimento-de-sistemas",
-  metaTitle: "Desenvolvimento de Sistemas Sob Medida",
+  metaTitle: "Empresa de Desenvolvimento de Software Sob Medida",
   metaDescription:
-    "Sistemas web, painéis administrativos e integrações desenvolvidos sob medida para a operação da sua empresa. Conte o desafio e solicite uma avaliação do projeto.",
+    "Empresa de desenvolvimento de software e software house em Curitiba: sistemas web, painéis e integrações sob medida para a sua operação. Solicite uma avaliação.",
   keywords: [
+    "empresa de desenvolvimento de software",
+    "empresa de desenvolvimento de sistemas",
     "desenvolvimento de sistemas sob medida",
     "sistema sob medida para empresas",
     "desenvolvimento de software personalizado",
@@ -32,9 +34,9 @@ export const systemDevelopmentLanding = {
   ],
   hero: {
     eyebrow: "Software house em Curitiba — atendimento em todo o Brasil",
-    title: "Desenvolvimento de sistemas sob medida para a sua empresa",
+    title: "Empresa de desenvolvimento de software sob medida",
     subtitle:
-      "Criamos sistemas personalizados e integrações para simplificar processos, conectar ferramentas e atender às necessidades reais da sua operação.",
+      "Desenvolvemos sistemas web, painéis administrativos e integrações para simplificar processos, conectar ferramentas e atender às necessidades reais da sua operação.",
     ctaLabel: "Falar no WhatsApp",
     note: "Atendimento consultivo, sem compromisso.",
   },
@@ -139,7 +141,7 @@ export const systemDevelopmentLanding = {
     eyebrow: "Contato",
     title: "Conte o que você precisa",
     description:
-      "Descreva o desafio em poucas linhas. Retornamos pelo WhatsApp, telefone ou e-mail para entender o cenário e indicar o melhor caminho.",
+      "Descreva o desafio em poucas linhas. Retornamos pelo WhatsApp, telefone ou e-mail.",
   },
   finalCta: {
     title: "Vamos entender o que sua empresa precisa?",
