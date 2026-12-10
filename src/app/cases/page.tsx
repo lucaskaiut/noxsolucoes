@@ -96,7 +96,7 @@ export default function CasesPage() {
                 Projetos reais que geram resultado todos os dias
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-slate-600">
-                Cada case abaixo é um sistema em produção desenvolvido pela{" "}
+                Cada case abaixo é um projeto desenvolvido pela{" "}
                 {site.name}: o problema que o cliente enfrentava, a solução que
                 construímos e os resultados alcançados. Do agendamento com IA no
                 WhatsApp à gestão escolar sem papel.

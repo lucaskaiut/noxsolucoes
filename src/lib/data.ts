@@ -175,7 +175,7 @@ export interface HeroProduct {
 export const heroProducts: HeroProduct[] = [
   {
     name: "Nox Agenda",
-    tagline: "+500 agendamentos realizados",
+    tagline: "SaaS multiempresa de agendamento com IA",
     description:
       "SaaS de agendamento para salões e clínicas com automação via WhatsApp e IA.",
     image: "/images/nox-agenda.png",
