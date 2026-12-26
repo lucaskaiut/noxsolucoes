@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "https://placehold.co/1200x630/eaf0f8/7c3aed/png?text=Nox+Solu%C3%A7%C3%B5es+em+Tecnologia",
+        url: "/images/og-nox.png",
         width: 1200,
         height: 630,
         alt: site.name,
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title,
     description,
     images: [
-      "https://placehold.co/1200x630/eaf0f8/7c3aed/png?text=Nox+Solu%C3%A7%C3%B5es+em+Tecnologia",
+      "/images/og-nox.png",
     ],
   },
   robots: {

@@ -20,10 +20,10 @@ export function Logo({
       aria-label={`${site.name} — voltar ao início`}
     >
       <Image
-        src="/images/logo-horizontal-fundo-claro.png"
+        src="/images/logo-nox.svg"
         alt={site.name}
-        width={231}
-        height={40}
+        width={506}
+        height={150}
         className={className}
         priority={priority}
       />
