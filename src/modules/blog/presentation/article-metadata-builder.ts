@@ -78,10 +78,10 @@ export class ArticleMetadataBuilder {
   }
 
   buildListing(description?: string): Metadata {
-    const title = "Blog da Nox | Conteúdo sobre Tecnologia e Desenvolvimento de Software";
+    const title = "Blog da Nox | Tecnologia e Desenvolvimento de Software";
     const desc =
       description ??
-      "Conteúdo sobre desenvolvimento de software, ERP, CRM, SaaS, IA, automação e tecnologia.";
+      "Artigos sobre desenvolvimento de software, custos, integrações, ERP, CRM, SaaS, IA e automação, escritos pela equipe da Nox.";
 
     return {
       title,

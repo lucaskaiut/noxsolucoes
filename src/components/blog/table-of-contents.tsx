@@ -74,21 +74,21 @@ export function TableOfContentsDesktop({
   return (
     <nav aria-label="Nesta página" className="w-full">
       <div className="sticky top-28">
-        <h4 className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-400">
+        <h4 className="mb-3 text-sm font-medium text-ink">
           Nesta página
         </h4>
-        <ul className="space-y-0.5 border-l border-slate-200">
+        <ul className="space-y-0.5 border-l border-line">
           {visibleHeadings.map((heading) => (
             <li key={heading.id}>
               <button
                 type="button"
                 onClick={() => scrollToHeading(heading.id)}
-                className={`block w-full py-1 text-left text-sm leading-snug transition-colors hover:text-slate-900 ${
+                className={`block w-full py-1 text-left text-sm leading-snug transition-colors hover:text-ink ${
                   heading.level === 3 ? "pl-6" : "pl-3"
                 } ${
                   activeId === heading.id
-                    ? "-ml-px border-l-2 border-brand-500 font-medium text-brand-600"
-                    : "text-slate-500"
+                    ? "-ml-px border-l-2 border-brand-600 font-medium text-brand-600"
+                    : "text-muted"
                 }`}
               >
                 {heading.text}
@@ -114,18 +114,18 @@ export function TableOfContentsMobile({
   if (visibleHeadings.length === 0) return null;
 
   return (
-    <div className="mt-8">
+    <div className="mt-8 lg:hidden">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+        className="flex w-full items-center justify-between rounded border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-wash"
         aria-expanded={isOpen}
       >
         <span>
           Nesta página
           {activeId && (
-            <span className="ml-2 font-normal text-slate-400">
-              —{" "}
+            <span className="ml-2 font-normal text-muted">
+              {" "}
               {visibleHeadings.find((h) => h.id === activeId)?.text?.slice(
                 0,
                 40,
@@ -153,7 +153,7 @@ export function TableOfContentsMobile({
         </svg>
       </button>
       {isOpen && (
-        <ul className="mt-2 space-y-0.5 rounded-lg border border-slate-200 bg-white p-2">
+        <ul className="mt-2 space-y-0.5 rounded border border-line bg-white p-2">
           {visibleHeadings.map((heading) => (
             <li key={heading.id}>
               <button
@@ -162,12 +162,12 @@ export function TableOfContentsMobile({
                   scrollToHeading(heading.id);
                   setIsOpen(false);
                 }}
-                className={`block w-full rounded-md py-1.5 text-left text-sm transition-colors hover:bg-slate-50 ${
+                className={`block w-full rounded py-1.5 text-left text-sm transition-colors hover:bg-wash ${
                   heading.level === 3 ? "pl-8" : "pl-4"
                 } ${
                   activeId === heading.id
                     ? "font-medium text-brand-600"
-                    : "text-slate-500"
+                    : "text-muted"
                 }`}
               >
                 {heading.text}

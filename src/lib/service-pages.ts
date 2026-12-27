@@ -1,17 +1,15 @@
-import type { Faq, IconName } from "@/lib/data";
+import type { Faq } from "@/lib/data";
 
 export interface ServicePage {
   slug: string;
-  icon: IconName;
   navLabel: string;
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
   headline: string;
-  subheadline: string;
   intro: string[];
   deliverables: string[];
-  benefits: { title: string; description: string }[];
+  approach: { title: string; description: string }[];
   technologies: string[];
   faqs: Faq[];
 }
@@ -19,7 +17,6 @@ export interface ServicePage {
 export const servicePages: ServicePage[] = [
   {
     slug: "aplicativos-mobile",
-    icon: "smartphone",
     navLabel: "Aplicativos Mobile",
     metaTitle: "Desenvolvimento de Aplicativos Mobile | Android e iOS",
     metaDescription:
@@ -33,40 +30,38 @@ export const servicePages: ServicePage[] = [
       "app para empresas",
       "react native",
     ],
-    headline: "Aplicativos mobile para Android e iOS",
-    subheadline:
-      "Apps com experiência fluida, publicação nas lojas e integração total com seus sistemas — do MVP ao aplicativo consolidado.",
+    headline: "Desenvolvimento de aplicativos para Android e iOS",
     intro: [
-      "A Nox Soluções em Tecnologia desenvolve aplicativos mobile sob medida para empresas que querem estar no bolso dos seus clientes e equipes. Atendemos todo o Brasil a partir de Curitiba.",
-      "Cuidamos de todo o ciclo: design da experiência, desenvolvimento, publicação na Google Play e App Store, painel administrativo e evolução contínua do produto.",
+      "Desenvolvemos o aplicativo que seus clientes ou sua equipe vão usar, o painel para administrar tudo e a ligação com os sistemas que você já tem.",
+      "Também cuidamos da publicação no Google Play e na App Store. Atendemos todo o Brasil a partir de Curitiba.",
     ],
     deliverables: [
-      "Aplicativos para Android e iOS com base de código única",
-      "Publicação e manutenção nas lojas (Google Play e App Store)",
-      "Painel administrativo web para gestão do app",
+      "Aplicativo para Android e iOS com uma única base de código",
+      "Publicação e manutenção no Google Play e na App Store",
+      "Painel web para administrar o app",
       "Notificações push, pagamentos e login social",
       "Integração com sistemas e APIs existentes",
     ],
-    benefits: [
+    approach: [
       {
-        title: "Uma base, duas plataformas",
+        title: "Um código para as duas lojas",
         description:
-          "Com React Native, seu app roda em Android e iOS com custo e prazo reduzidos, sem abrir mão da experiência nativa.",
+          "Com React Native, o mesmo projeto atende Android e iOS. Isso reduz custo e prazo na primeira versão e em todas as atualizações.",
       },
       {
-        title: "Do design à loja",
+        title: "Publicação nas lojas",
         description:
-          "Cuidamos de todo o processo, incluindo requisitos das lojas, revisões e publicação — você não se preocupa com burocracia.",
+          "Cada loja tem exigências técnicas e de conteúdo, e a revisão pode devolver o app. Cuidamos dessa etapa até a aprovação.",
       },
       {
-        title: "Integrado ao seu negócio",
+        title: "Dados sincronizados",
         description:
-          "O app conversa com seu ERP, CRM ou e-commerce, mantendo dados sincronizados em tempo real.",
+          "O app lê e grava no seu ERP, CRM ou e-commerce, sem cadastro paralelo.",
       },
       {
-        title: "Evolução orientada a dados",
+        title: "Próximas versões",
         description:
-          "Métricas de uso e feedback dos usuários guiam as próximas versões do aplicativo.",
+          "Decidimos o que fazer a seguir olhando o uso real e o que os usuários relatam.",
       },
     ],
     technologies: [
@@ -82,32 +77,31 @@ export const servicePages: ServicePage[] = [
       {
         question: "Quanto custa desenvolver um aplicativo?",
         answer:
-          "Depende das funcionalidades, integrações e plataformas. Após entender seu objetivo, apresentamos uma proposta com valores e prazos claros. MVPs permitem validar a ideia com investimento menor.",
+          "Depende das funcionalidades e das integrações. Depois de entender o objetivo, enviamos uma proposta com valor e prazo. Uma versão enxuta (MVP) permite testar a ideia gastando menos.",
       },
       {
         question: "O app funciona em Android e iOS?",
         answer:
-          "Sim. Desenvolvemos com base de código única que roda nas duas plataformas, reduzindo custo e tempo de entrega.",
+          "Sim. Usamos uma base de código única que roda nas duas plataformas.",
       },
       {
         question: "Vocês publicam o app nas lojas?",
         answer:
-          "Sim. Cuidamos de todo o processo de publicação na Google Play e na App Store, incluindo os requisitos técnicos e de conteúdo de cada loja.",
+          "Sim. Cuidamos da publicação no Google Play e na App Store, incluindo os requisitos técnicos e de conteúdo de cada uma.",
       },
       {
         question: "E depois do lançamento?",
         answer:
-          "Oferecemos planos de suporte e evolução: correções, atualizações de sistema operacional, novas funcionalidades e acompanhamento de métricas.",
+          "Temos planos de suporte que cobrem correções, adaptação a novas versões do Android e do iOS, funcionalidades novas e acompanhamento de métricas.",
       },
     ],
   },
   {
     slug: "integracoes",
-    icon: "plug",
     navLabel: "Integrações",
     metaTitle: "Integração de Sistemas e APIs | WhatsApp e Pagamentos",
     metaDescription:
-      "Integração de sistemas, APIs, WhatsApp e gateways de pagamento. Conecte seu ERP, CRM e e-commerce com segurança e confiabilidade. Solicite um orçamento.",
+      "Integração de sistemas, APIs, WhatsApp e gateways de pagamento. Conecte seu ERP, CRM e e-commerce e acabe com a digitação repetida. Solicite um orçamento.",
     keywords: [
       "integração de sistemas",
       "integração de APIs",
@@ -117,82 +111,77 @@ export const servicePages: ServicePage[] = [
       "integração de e-commerce",
       "webhooks",
     ],
-    headline: "Integrações que conectam todo o seu negócio",
-    subheadline:
-      "APIs, WhatsApp, gateways de pagamento e serviços externos conversando entre si — com segurança, confiabilidade e monitoramento.",
+    headline: "Integração de sistemas, APIs, WhatsApp e pagamentos",
     intro: [
-      "Sistemas que não conversam geram retrabalho, erros e decisões no escuro. A Nox Soluções em Tecnologia integra seus sistemas, plataformas e serviços para que os dados fluam automaticamente entre eles.",
-      "Trabalhamos com APIs REST, webhooks, filas e sincronização em tempo real, sempre com tratamento de falhas, logs e monitoramento para garantir confiabilidade.",
+      "Quando os sistemas não conversam, alguém da equipe copia dados de uma tela para outra. Ligamos o seu ERP, CRM, e-commerce, WhatsApp e meio de pagamento para que isso aconteça sozinho.",
+      "Usamos APIs REST, webhooks e filas. Toda integração tem registro do que passou por ela e aviso quando algo falha.",
     ],
     deliverables: [
-      "Integração entre ERPs, CRMs, e-commerces e marketplaces",
-      "Automação e atendimento via API oficial do WhatsApp",
-      "Integração com gateways de pagamento (Pix, cartão, boleto)",
-      "Criação de APIs para expor seus dados com segurança",
-      "Sincronização de dados em tempo real com filas e webhooks",
+      "Integração entre ERP, CRM, e-commerce e marketplaces",
+      "Atendimento e automação pela API oficial do WhatsApp",
+      "Pagamentos por Pix, cartão e boleto",
+      "APIs para expor seus dados a parceiros com controle de acesso",
+      "Sincronização em tempo real com filas e webhooks",
     ],
-    benefits: [
+    approach: [
       {
-        title: "Fim do retrabalho",
+        title: "Nada se perde quando um lado cai",
         description:
-          "Dados digitados uma única vez fluem automaticamente entre os sistemas, eliminando erros manuais.",
+          "As mensagens ficam em fila e são reprocessadas quando o sistema volta.",
       },
       {
-        title: "Confiabilidade",
+        title: "Registro de tudo",
         description:
-          "Tratamento de falhas, reprocessamento automático e logs completos para nenhuma informação se perder.",
+          "Cada troca de dados fica gravada. Se um pedido não chegou, dá para saber onde parou.",
       },
       {
-        title: "Segurança",
+        title: "Avisos",
         description:
-          "Autenticação, criptografia e boas práticas de segurança em todas as trocas de dados.",
+          "O monitoramento alerta quando algo foge do normal, antes de o cliente reclamar.",
       },
       {
-        title: "Visibilidade",
+        title: "Acesso controlado",
         description:
-          "Monitoramento e alertas para você saber que tudo está funcionando — e agir rápido quando algo foge do padrão.",
+          "Autenticação e criptografia em todas as conexões.",
       },
     ],
     technologies: [
       "Node.js",
       "Laravel",
       "Redis",
-      "Webhooks",
-      "REST APIs",
-      "EvolutionAPI",
       "AWS",
+      "Evolution API",
     ],
     faqs: [
       {
         question: "Quais sistemas vocês conseguem integrar?",
         answer:
-          "Praticamente qualquer sistema que ofereça API, banco de dados acessível ou exportação de dados: ERPs, CRMs, e-commerces, marketplaces, gateways de pagamento e serviços como WhatsApp.",
+          "Praticamente qualquer um que tenha API, banco de dados acessível ou exportação de dados: ERPs, CRMs, e-commerces, marketplaces, gateways de pagamento e serviços como o WhatsApp.",
       },
       {
         question: "Vocês trabalham com a API oficial do WhatsApp?",
         answer:
-          "Sim. Implementamos automações e atendimento via API oficial do WhatsApp Business, além de soluções com EvolutionAPI quando adequado ao caso.",
+          "Sim. Usamos a API oficial do WhatsApp Business e, quando é adequado ao caso, a Evolution API.",
       },
       {
         question: "A integração funciona em tempo real?",
         answer:
-          "Sim, quando o caso exige. Usamos webhooks e filas para sincronização em tempo real, ou rotinas agendadas quando o volume e o custo-benefício pedem.",
+          "Quando o caso pede, sim, com webhooks e filas. Se o volume ou o custo não justificam, usamos rotinas agendadas.",
       },
       {
         question: "E se um dos sistemas ficar fora do ar?",
         answer:
-          "Projetamos as integrações com tolerância a falhas: as mensagens ficam em fila e são reprocessadas automaticamente quando o sistema volta, sem perda de dados.",
+          "As mensagens ficam em fila e são reprocessadas automaticamente quando ele volta.",
       },
     ],
   },
   {
     slug: "inteligencia-artificial",
-    icon: "sparkles",
     navLabel: "Inteligência Artificial",
     metaTitle:
       "Inteligência Artificial para Empresas | Agentes de IA e Automação",
     metaDescription:
-      "Soluções de inteligência artificial para empresas: agentes de IA, automação de processos e atendimento automatizado via WhatsApp. Solicite um orçamento.",
+      "Inteligência artificial para empresas: agentes de IA, automação de processos e atendimento automatizado via WhatsApp, ligados aos seus sistemas. Solicite um orçamento.",
     keywords: [
       "inteligência artificial para empresas",
       "agentes de IA",
@@ -202,40 +191,38 @@ export const servicePages: ServicePage[] = [
       "chatbot whatsapp",
       "openai para empresas",
     ],
-    headline: "Inteligência artificial aplicada ao seu negócio",
-    subheadline:
-      "Agentes de IA, automação de processos e atendimento automatizado que reduzem custos e aceleram sua operação — integrados aos seus sistemas.",
+    headline: "Agentes de IA para atendimento e processos internos",
     intro: [
-      "IA deixou de ser promessa e virou vantagem competitiva. A Nox Soluções em Tecnologia desenvolve soluções de inteligência artificial que resolvem problemas reais: atendimento, triagem, automação de tarefas e apoio à decisão.",
-      "Nossos agentes de IA são integrados aos seus sistemas e canais — como WhatsApp — e treinados com o contexto do seu negócio, com supervisão humana onde ela é necessária.",
+      "Desenvolvemos agentes que atendem clientes no WhatsApp, qualificam contatos, marcam horários e respondem dúvidas com base nas informações da sua empresa.",
+      "Também usamos IA nos bastidores, para ler documentos, classificar solicitações e preencher sistemas. Quando a situação pede uma pessoa, o agente passa a conversa adiante.",
     ],
     deliverables: [
-      "Agentes de IA para atendimento e vendas via WhatsApp",
-      "Automação de processos repetitivos com IA",
-      "Assistentes internos treinados com dados da sua empresa",
-      "Classificação, triagem e extração de dados de documentos",
-      "Integração de modelos (OpenAI e outros) aos seus sistemas",
+      "Agentes de atendimento e vendas no WhatsApp",
+      "Assistentes internos que consultam os dados da empresa",
+      "Leitura, triagem e classificação de documentos",
+      "Automação de tarefas repetitivas",
+      "Modelos da OpenAI e de outros provedores ligados aos seus sistemas",
     ],
-    benefits: [
+    approach: [
       {
-        title: "Atendimento 24/7",
+        title: "Limites definidos",
         description:
-          "Seus clientes são atendidos a qualquer hora, com respostas precisas e transbordo para humanos quando necessário.",
+          "O agente responde a partir de uma base de conhecimento controlada. Fora dela, chama um atendente.",
       },
       {
-        title: "Redução de custos",
+        title: "Ligado aos sistemas",
         description:
-          "Tarefas repetitivas automatizadas liberam sua equipe para o que gera valor de verdade.",
+          "Consulta agenda, estoque ou cadastro e grava o resultado no CRM. Sem isso, seria só um chat.",
       },
       {
-        title: "Contexto do seu negócio",
+        title: "Acompanhamento depois de publicado",
         description:
-          "Agentes treinados com seus dados, produtos e políticas — nada de respostas genéricas.",
+          "Lemos as conversas, medimos o resultado e ajustamos o que saiu errado.",
       },
       {
-        title: "Integrado e mensurável",
+        title: "Cuidado com os dados",
         description:
-          "IA conectada ao seu CRM e sistemas, com métricas claras de resultado e qualidade.",
+          "Definimos com você quais informações os modelos podem usar, de acordo com a LGPD.",
       },
     ],
     technologies: [
@@ -243,41 +230,40 @@ export const servicePages: ServicePage[] = [
       "Node.js",
       "Laravel",
       "Redis",
-      "WhatsApp API",
       "PostgreSQL",
       "AWS",
+      "API do WhatsApp",
     ],
     faqs: [
       {
         question: "O que um agente de IA pode fazer pela minha empresa?",
         answer:
-          "Atender clientes no WhatsApp, qualificar leads, agendar serviços, responder dúvidas com base nos seus dados, triar solicitações e automatizar tarefas repetitivas — tudo integrado aos seus sistemas.",
+          "Atender no WhatsApp, qualificar leads, agendar serviços, responder dúvidas com base nos seus dados e triar solicitações.",
       },
       {
-        question: "A IA responde errado? Como controlam a qualidade?",
+        question: "A IA pode responder errado?",
         answer:
-          "Projetamos os agentes com limites claros, base de conhecimento controlada e transbordo para atendimento humano. Monitoramos as conversas e refinamos continuamente o comportamento.",
+          "Pode. Por isso limitamos os assuntos, controlamos a base de conhecimento e deixamos um caminho para o atendimento humano. Depois da publicação, acompanhamos as conversas e corrigimos o comportamento.",
       },
       {
         question: "Meus dados ficam seguros?",
         answer:
-          "Sim. Seguimos boas práticas de segurança e LGPD, com controle sobre quais dados são usados pelos modelos e acordos de confidencialidade.",
+          "Seguimos a LGPD, controlamos quais dados chegam aos modelos e assinamos acordo de confidencialidade.",
       },
       {
-        question: "Quanto tempo leva para colocar um agente de IA no ar?",
+        question: "Quanto tempo leva para colocar um agente no ar?",
         answer:
-          "Projetos de atendimento automatizado costumam entrar em operação em 2 a 6 semanas, dependendo das integrações e da base de conhecimento necessária.",
+          "Projetos de atendimento costumam entrar em operação em 2 a 6 semanas, dependendo das integrações e da base de conhecimento.",
       },
     ],
   },
   {
     slug: "consultoria-tecnologica",
-    icon: "compass",
     navLabel: "Consultoria Tecnológica",
     metaTitle:
       "Consultoria Tecnológica | Arquitetura de Software e Modernização",
     metaDescription:
-      "Consultoria em tecnologia: arquitetura de software, modernização de sistemas legados e escalabilidade. Decisões técnicas com visão de negócio. Fale conosco.",
+      "Consultoria em tecnologia: diagnóstico de sistemas, arquitetura de software, modernização de sistemas legados e escalabilidade. Fale conosco.",
     keywords: [
       "consultoria tecnológica",
       "consultoria em tecnologia",
@@ -287,71 +273,62 @@ export const servicePages: ServicePage[] = [
       "consultoria de TI para empresas",
       "revisão de código",
     ],
-    headline: "Consultoria tecnológica com visão de negócio",
-    subheadline:
-      "Arquitetura, modernização de sistemas legados e planejamento de escalabilidade para sua tecnologia sustentar o crescimento da empresa.",
+    headline: "Consultoria em arquitetura e modernização de sistemas",
     intro: [
-      "Decisões técnicas erradas custam caro — em dinheiro, tempo e oportunidades. A consultoria da Nox Soluções em Tecnologia ajuda sua empresa a tomar decisões de tecnologia com segurança e visão de longo prazo.",
-      "Avaliamos seu cenário atual, identificamos riscos e gargalos e desenhamos um plano prático de evolução: da arquitetura ao roadmap, da infraestrutura ao processo de desenvolvimento.",
+      "Para quem tem um sistema antigo que ninguém quer mexer, um produto que ficou lento ou uma decisão técnica cara pela frente.",
+      "Olhamos o código, a infraestrutura e a forma de trabalhar da equipe. Você recebe um plano com o que fazer primeiro, quanto deve custar e o que pode esperar.",
     ],
     deliverables: [
       "Diagnóstico técnico de sistemas e infraestrutura",
-      "Desenho de arquitetura para novos produtos",
+      "Desenho de arquitetura para produtos novos",
       "Plano de modernização de sistemas legados",
-      "Estratégia de escalabilidade, performance e segurança",
-      "Apoio na contratação e estruturação de times técnicos",
+      "Plano de desempenho, segurança e crescimento",
+      "Apoio na contratação e na organização do time técnico",
     ],
-    benefits: [
+    approach: [
       {
-        title: "Visão externa experiente",
+        title: "Plano em ordem de prioridade",
         description:
-          "Repertório de projetos em múltiplos segmentos para avaliar seu cenário sem vícios internos.",
+          "Cada recomendação vem com motivo, estimativa e o risco de não fazer.",
       },
       {
-        title: "Plano prático",
+        title: "Reescrever é o último recurso",
         description:
-          "Nada de relatório engavetado: entregamos um roadmap priorizado e executável, com estimativas realistas.",
+          "Primeiro avaliamos o que dá para manter e trocar por partes, com o sistema funcionando.",
       },
       {
-        title: "Redução de riscos",
+        title: "Podemos executar",
         description:
-          "Identificamos gargalos de segurança, performance e manutenção antes que virem crises.",
-      },
-      {
-        title: "Tecnologia a serviço do negócio",
-        description:
-          "Recomendações alinhadas aos objetivos da empresa, não a modismos tecnológicos.",
+          "Se fizer sentido, a Nox desenvolve o que recomendou ou apoia o seu time nisso.",
       },
     ],
     technologies: [
-      "Arquitetura de Software",
-      "AWS",
-      "Docker",
       "Laravel",
       "Node.js",
       "PostgreSQL",
-      "CI/CD",
+      "Docker",
+      "AWS",
     ],
     faqs: [
       {
         question: "Como funciona a consultoria?",
         answer:
-          "Começamos com um diagnóstico do cenário atual (sistemas, infraestrutura, time e processos). Em seguida, entregamos um plano priorizado com recomendações práticas e podemos acompanhar a execução.",
+          "Começa por um diagnóstico de sistemas, infraestrutura, time e processos. Depois entregamos um plano com prioridades e, se você quiser, acompanhamos a execução.",
       },
       {
-        question: "Minha empresa tem sistema legado. Vale a pena modernizar?",
+        question: "Tenho um sistema legado. Vale a pena modernizar?",
         answer:
-          "Depende do caso. Avaliamos custo, risco e valor de negócio para recomendar o melhor caminho: modernização gradual, reescrita por partes ou substituição.",
+          "Depende do custo, do risco e de quanto a empresa depende dele. O caminho pode ser modernizar aos poucos, reescrever partes ou substituir.",
       },
       {
         question: "Vocês também executam o que recomendam?",
         answer:
-          "Sim. Além do plano, nossa equipe pode executar a modernização, as melhorias de arquitetura e o desenvolvimento — ou apoiar seu time interno na execução.",
+          "Sim. Podemos fazer a modernização e o desenvolvimento ou apoiar o seu time interno.",
       },
       {
-        question: "A consultoria serve para empresas sem equipe técnica?",
+        question: "Serve para empresas sem equipe técnica?",
         answer:
-          "Sim. Atuamos como parceiro técnico de empresas sem TI interna, apoiando decisões, contratações e a relação com fornecedores de tecnologia.",
+          "Sim. Ajudamos empresas sem TI interna em decisões, contratações e na relação com fornecedores de tecnologia.",
       },
     ],
   },

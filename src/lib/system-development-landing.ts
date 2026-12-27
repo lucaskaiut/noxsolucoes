@@ -1,21 +1,3 @@
-import type { IconName } from "@/lib/data";
-
-export interface LandingProblem {
-  title: string;
-  description: string;
-}
-
-export interface LandingSolution {
-  icon: IconName;
-  title: string;
-  description: string;
-}
-
-export interface LandingStep {
-  title: string;
-  description: string;
-}
-
 export const systemDevelopmentLanding = {
   path: "/desenvolvimento-de-sistemas",
   metaTitle: "Empresa de Desenvolvimento de Software Sob Medida",
@@ -33,120 +15,99 @@ export const systemDevelopmentLanding = {
     "software house",
   ],
   hero: {
-    eyebrow: "Software house em Curitiba — atendimento em todo o Brasil",
     title: "Empresa de desenvolvimento de software sob medida",
     subtitle:
-      "Desenvolvemos sistemas web, painéis administrativos e integrações para simplificar processos, conectar ferramentas e atender às necessidades reais da sua operação.",
+      "Desenvolvemos sistemas web, painéis administrativos e integrações que seguem o processo da sua empresa e substituem planilhas e digitação repetida.",
     ctaLabel: "Falar no WhatsApp",
-    note: "Atendimento consultivo, sem compromisso.",
+    note: "Software house em Curitiba, com atendimento em todo o Brasil. A primeira conversa é gratuita.",
   },
   problems: [
     {
-      title: "Informações espalhadas em planilhas",
+      title: "Informação espalhada em planilhas",
       description:
-        "Quando os dados ficam em arquivos separados, é difícil saber qual versão está correta e enxergar a operação como um todo. Um sistema centralizado organiza as informações em um único lugar.",
+        "Ninguém sabe qual versão está certa. Um sistema guarda tudo em um lugar só, com histórico de quem mudou o quê.",
     },
     {
-      title: "Retrabalho por lançamentos manuais",
+      title: "O mesmo dado digitado duas vezes",
       description:
-        "Digitar a mesma informação em mais de uma ferramenta gera erros e consome tempo. A automação de processos reduz tarefas repetitivas e mantém os dados consistentes.",
+        "Cada redigitação custa tempo e abre espaço para erro. A automação leva o dado de uma etapa para a outra.",
     },
     {
-      title: "Sistemas que não compartilham dados",
+      title: "Sistemas que não conversam",
       description:
-        "ERPs, CRMs, e-commerces e outras plataformas podem trabalhar isolados. Integrações conectam esses ambientes para que a informação circule sem intervenção manual.",
+        "ERP, CRM e e-commerce funcionam, mas isolados. Uma integração passa pedidos, clientes e estoque de um para o outro.",
     },
     {
-      title: "Processos internos com controles improvisados",
+      title: "Aprovações por e-mail e mensagem",
       description:
-        "E-mails, mensagens e planilhas não foram feitos para controlar aprovações e rotinas críticas. Um painel administrativo sob medida dá estrutura e rastreabilidade ao processo.",
+        "Pedidos se perdem e não fica registro. Um painel mostra o que está pendente, com quem e desde quando.",
     },
     {
-      title: "Funcionalidades que o software atual não oferece",
+      title: "Falta uma função no software atual",
       description:
-        "Nem sempre trocar de sistema é o melhor caminho. É possível evoluir a solução existente e criar as funcionalidades que a operação precisa.",
+        "Trocar tudo nem sempre compensa. Muitas vezes dá para manter o que funciona e desenvolver só o que falta.",
     },
-  ] satisfies LandingProblem[],
+  ],
   solutions: [
     {
-      icon: "code",
-      title: "Sistemas web personalizados",
+      title: "Sistemas web",
       description:
-        "Aplicações web construídas para o fluxo de trabalho da sua empresa, com as regras e os níveis de acesso que a operação exige.",
+        "Aplicações construídas para o fluxo de trabalho da empresa, com as regras e os níveis de acesso que ele exige.",
     },
     {
-      icon: "layers",
-      title: "Painéis administrativos e ferramentas internas",
+      title: "Painéis e ferramentas internas",
       description:
-        "Telas de gestão, cadastros, relatórios e rotinas internas reunidos em uma interface única e simples de usar.",
+        "Cadastros, relatórios e rotinas do dia a dia em uma interface que a equipe aprende rápido.",
     },
     {
-      icon: "plug",
-      title: "Integração entre sistemas e APIs",
+      title: "Integrações e APIs",
       description:
-        "Conexão entre ERPs, CRMs, e-commerces, gateways e outros serviços para eliminar a troca manual de dados.",
+        "Ligação entre ERP, CRM, e-commerce, gateway de pagamento e outros serviços.",
     },
     {
-      icon: "gauge",
       title: "Automação de processos",
       description:
-        "Automação de tarefas repetitivas, notificações e fluxos de aprovação para ganhar consistência e liberar a equipe.",
+        "Notificações, fluxos de aprovação e tarefas repetitivas executados pelo sistema.",
     },
     {
-      icon: "compass",
-      title: "Evolução e manutenção de sistemas",
+      title: "Evolução de sistemas existentes",
       description:
-        "Correções, melhorias e novas funcionalidades para sistemas existentes, respeitando o que já funciona na operação.",
+        "Correções, melhorias e novas funções em sistemas que já estão em uso.",
     },
-  ] satisfies LandingSolution[],
+  ],
   steps: [
     {
       title: "Entendimento",
       description:
-        "Conversamos sobre o problema, o processo atual e o que a empresa precisa resolver.",
+        "Conversamos sobre o problema e sobre como o processo funciona hoje.",
     },
     {
       title: "Definição",
       description:
-        "Organizamos requisitos, prioridades e possibilidades de solução para o cenário apresentado.",
+        "Organizamos os requisitos e o que vem primeiro.",
     },
     {
       title: "Proposta",
       description:
-        "Apresentamos a solução proposta, o escopo e as condições comerciais para avaliação.",
+        "Você recebe a solução, o escopo e as condições comerciais por escrito, antes de qualquer desenvolvimento.",
     },
     {
       title: "Desenvolvimento",
       description:
-        "Implementamos o projeto em etapas acordadas, com acompanhamento e validação ao longo do caminho.",
+        "Construímos em etapas combinadas, e você valida cada uma falando direto com quem desenvolve.",
     },
-  ] satisfies LandingStep[],
-  credibility: {
-    eyebrow: "Experiência",
-    title: "Projetos reais, construídos para operações reais",
-    description:
-      "Conheça alguns dos sistemas desenvolvidos pela Nox e veja como desafios de negócio foram transformados em soluções em uso.",
-    caseSlugs: ["vulcano", "toth-crm", "atena"],
-    principlesTitle: "Como conduzimos o trabalho",
-    principles: [
-      "Escopo e requisitos definidos antes do desenvolvimento.",
-      "Entregas acompanhadas e comunicação direta com quem desenvolve.",
-      "Soluções pensadas para a operação real, não para um modelo genérico.",
-      "Evolução do sistema conforme a necessidade da empresa.",
-    ],
-    technologiesTitle: "Tecnologias que utilizamos",
-  },
+  ],
+  caseSlugs: ["vigia", "vulcano", "toth-crm"],
   contactForm: {
-    heroLinkLabel: "Prefiro enviar uma mensagem",
-    eyebrow: "Contato",
+    linkLabel: "Prefiro enviar uma mensagem",
     title: "Conte o que você precisa",
     description:
-      "Descreva o desafio em poucas linhas. Retornamos pelo WhatsApp, telefone ou e-mail.",
+      "Poucas linhas bastam. Respondemos por WhatsApp, telefone ou e-mail.",
   },
   finalCta: {
-    title: "Vamos entender o que sua empresa precisa?",
+    title: "Fale com quem vai desenvolver o seu sistema",
     description:
-      "Conte um pouco sobre seu projeto e converse com a Nox sobre uma solução adequada à sua operação.",
+      "Conte como o processo funciona hoje. A gente responde se faz sentido desenvolver algo e por onde começar.",
     buttonLabel: "Falar no WhatsApp",
   },
 } as const;

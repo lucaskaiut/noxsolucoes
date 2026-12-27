@@ -17,7 +17,7 @@ export function Logo({
     <Link
       href={href}
       className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
-      aria-label={`${site.name} — voltar ao início`}
+      aria-label={`${site.name}, voltar ao início`}
     >
       <Image
         src="/images/logo-nox.svg"

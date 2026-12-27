@@ -1,77 +1,72 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { ArrowRightIcon } from "@/components/ui/icons";
-import { cases } from "@/lib/data";
+import { quietLinkClassName, textLinkClassName } from "@/components/ui/link-styles";
+import { Section } from "@/components/ui/section";
+import { getCaseStudy } from "@/lib/case-studies";
+import { featuredCaseSlugs, otherProjects } from "@/lib/data";
 
 export function Cases() {
-  return (
-    <section
-      id="projetos"
-      aria-labelledby="projetos-heading"
-      className="scroll-mt-24 py-20 sm:py-28"
-    >
-      <Container>
-        <SectionHeading
-          id="projetos-heading"
-          eyebrow="Projetos"
-          title="Soluções que já saíram do papel"
-          description="Uma amostra dos tipos de projeto que a Nox Soluções em Tecnologia desenvolve para seus clientes."
-        />
+  const featured = featuredCaseSlugs.flatMap((slug) => getCaseStudy(slug) ?? []);
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {cases.map((item) => (
-            <article
-              key={item.title}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md shadow-slate-900/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-slate-900/10"
-            >
-              <Image
-                src={item.image}
-                alt={`Tela do projeto ${item.title}`}
-                width={960}
-                height={456}
-                loading="lazy"
-                className="aspect-video w-full object-cover object-top"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              />
-              <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-semibold uppercase tracking-widest text-brand-600">
-                  {item.category}
-                </span>
-                <h3 className="mt-2 text-lg font-semibold text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {item.description}
-                </p>
-                <ul
-                  className="mt-4 flex flex-wrap gap-2 pt-1"
-                  aria-label="Tecnologias utilizadas"
+  return (
+    <Section
+      id="projetos"
+      headingId="projetos-heading"
+      title="Sistemas que já desenvolvemos"
+      layout="top"
+      tone="wash"
+    >
+      <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+        {featured.map((item) => (
+          <article key={item.slug}>
+            <Image
+              src={item.coverImage}
+              alt={`Tela do ${item.title}`}
+              width={1920}
+              height={912}
+              className="w-full rounded border border-line"
+              sizes="(max-width: 1024px) 100vw, 528px"
+            />
+            <h3 className="mt-5 text-xl font-medium text-ink">
+              <Link href={`/cases/${item.slug}`} className={quietLinkClassName}>
+                {item.title}
+              </Link>
+            </h3>
+            <p className="mt-2 max-w-prose leading-relaxed">
+              {item.shortDescription}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <ul className="mt-14 divide-y divide-line border-y border-line">
+        {otherProjects.map((project) => (
+          <li
+            key={project.title}
+            className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[1fr_3fr]"
+          >
+            <h3 className="font-medium text-ink">
+              {project.slug ? (
+                <Link
+                  href={`/cases/${project.slug}`}
+                  className={quietLinkClassName}
                 >
-                  {item.technologies.map((technology) => (
-                    <li
-                      key={technology}
-                      className="rounded-full bg-ice-100 px-2.5 py-1 text-xs font-medium text-slate-600"
-                    >
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
-                {item.slug ? (
-                  <Link
-                    href={`/cases/${item.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
-                  >
-                    Ver case
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                ) : null}
-              </div>
-            </article>
-          ))}
-        </div>
-      </Container>
-    </section>
+                  {project.title}
+                </Link>
+              ) : (
+                project.title
+              )}
+            </h3>
+            <p>{project.description}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-8">
+        <Link href="/cases" className={textLinkClassName}>
+          Ver todos os cases
+        </Link>
+      </p>
+    </Section>
   );
 }

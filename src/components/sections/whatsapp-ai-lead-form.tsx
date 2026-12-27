@@ -6,14 +6,14 @@ import { analytics, AnalyticsEvent } from "@/analytics";
 import { generateLeadRef, loadAttribution } from "@/analytics/attribution";
 import { getConsent } from "@/analytics/consent";
 import { buttonClassName } from "@/components/ui/button-styles";
-import { CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { WhatsAppIcon } from "@/components/ui/icons";
 import { links } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputClassName =
-  "mt-1.5 block w-full rounded-xl border border-ice-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm shadow-slate-900/5 placeholder:text-slate-400 focus:border-brand-500 focus:outline-2 focus:outline-offset-0 focus:outline-brand-500/30";
-const labelClassName = "block text-sm font-medium text-slate-700";
+  "mt-1.5 block w-full rounded border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/30";
+const labelClassName = "block text-sm font-medium text-ink";
 
 const SEGMENTS = [
   "Clínica odontológica, estética ou de saúde",
@@ -84,17 +84,14 @@ export function WhatsAppAiLeadForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl bg-white p-8 text-center shadow-sm shadow-slate-900/5"
+        className="rounded border border-line bg-white p-6 sm:p-8"
       >
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-500/10 text-brand-600">
-          <CheckIcon className="h-6 w-6" />
-        </span>
-        <h3 className="mt-4 text-lg font-semibold text-slate-900">
-          Diagnóstico solicitado!
+        <h3 className="text-lg font-medium text-ink">
+          Pedido recebido
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Recebemos seus dados. Nossa equipe vai retornar pelo WhatsApp informado com o
-          diagnóstico do seu fluxo de atendimento.
+        <p className="mt-2 text-sm leading-relaxed text-body">
+          Vamos responder no WhatsApp que você informou, com o diagnóstico do seu
+          atendimento.
         </p>
       </div>
     );
@@ -103,7 +100,7 @@ export function WhatsAppAiLeadForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-2xl bg-white p-6 shadow-sm shadow-slate-900/5 sm:p-8"
+      className="rounded border border-line bg-white p-5 sm:p-7"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -202,9 +199,9 @@ export function WhatsAppAiLeadForm() {
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-relaxed text-slate-500">
+        <p className="text-xs leading-relaxed text-muted">
           Usamos seus dados só para enviar este diagnóstico. Veja a{" "}
-          <Link href="/politica-de-privacidade" className="underline hover:text-slate-700">
+          <Link href="/politica-de-privacidade" className="underline hover:text-ink">
             política de privacidade
           </Link>
           .
@@ -214,7 +211,7 @@ export function WhatsAppAiLeadForm() {
           disabled={status === "sending"}
           className={buttonClassName("primary", "w-full shrink-0 disabled:opacity-60 sm:w-auto")}
         >
-          {status === "sending" ? "Enviando…" : "Quero meu diagnóstico gratuito"}
+          {status === "sending" ? "Enviando…" : "Pedir diagnóstico"}
         </button>
       </div>
 

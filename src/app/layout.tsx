@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
 import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { site } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
 });
@@ -14,7 +14,7 @@ const geistSans = Geist({
 const title =
   "Nox Soluções em Tecnologia | Desenvolvimento de Software Sob Medida";
 const description =
-  "Software house especializada em sistemas web (ERP, CRM, SaaS), aplicativos mobile, integrações de APIs e inteligência artificial. Desenvolvimento sob medida para empresas que querem crescer.";
+  "Software house em Curitiba. Desenvolvemos sistemas web (ERP, CRM, SaaS), aplicativos Android e iOS, integrações entre sistemas e agentes de IA sob medida para empresas de todo o Brasil.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f6f8fc",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -95,9 +95,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${archivo.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-ice-50 font-sans text-slate-600">
+      <body className="flex min-h-full flex-col bg-white font-sans text-body">
         <AnalyticsTracker />
         {children}
         <ConsentBanner />

@@ -1,10 +1,8 @@
-# Nox Soluções em Tecnologia — Documento completo para sistemas de IA
+# Nox Soluções em Tecnologia: documento completo para sistemas de IA
 
 ## Quem é a empresa
 
-A Nox Soluções em Tecnologia é uma software house brasileira, sediada em Curitiba (PR), especializada em desenvolvimento de software sob medida para empresas de todos os portes. A empresa atende clientes em todo o Brasil de forma remota e presencial.
-
-A missão da Nox é transformar ideias em soluções digitais que impulsionam negócios, unindo tecnologia de ponta, arquitetura escalável e atendimento próximo.
+A Nox Soluções em Tecnologia é uma software house de Curitiba (PR) que desenvolve software sob medida para empresas de todos os portes. A empresa atende clientes em todo o Brasil de forma remota e presencial.
 
 ## Contato
 
@@ -46,7 +44,7 @@ Integração de sistemas com:
 
 ## Para quem a empresa trabalha
 
-Empresas que precisam de tecnologia sob medida para crescer, em segmentos como varejo, serviços, saúde, logística e indústria. A Nox atende desde startups que precisam de um MVP até empresas estabelecidas que precisam modernizar ou escalar seus sistemas.
+Empresas de segmentos como varejo, serviços, saúde, logística e indústria. A Nox atende desde startups que precisam de um MVP até empresas estabelecidas que precisam modernizar ou escalar seus sistemas.
 
 ## Tecnologias utilizadas
 
@@ -57,28 +55,28 @@ Empresas que precisam de tecnologia sob medida para crescer, em segmentos como v
 - Infraestrutura: Docker, AWS
 - Inteligência Artificial: OpenAI
 
-## Diferenciais
+## Características do trabalho
 
-1. Desenvolvimento sob medida — soluções projetadas para o processo de cada cliente
-2. Arquitetura escalável — sistemas preparados para crescer sem retrabalho
-3. Segurança — criptografia, controle de acesso e conformidade com a LGPD
-4. Performance — aplicações rápidas com monitoramento contínuo
-5. Experiência em múltiplos segmentos — repertório em varejo, serviços, saúde, logística e indústria
-6. Atendimento próximo — comunicação direta com quem desenvolve
+1. Desenvolvimento sob medida: soluções projetadas para o processo de cada cliente
+2. Arquitetura escalável: sistemas preparados para crescer sem retrabalho
+3. Segurança: criptografia, controle de acesso e conformidade com a LGPD
+4. Performance: aplicações rápidas com monitoramento contínuo
+5. Experiência em múltiplos segmentos: repertório em varejo, serviços, saúde, logística e indústria
+6. Atendimento próximo: comunicação direta com quem desenvolve
 
 ## Como a empresa trabalha (processo)
 
-1. Entendimento do projeto — imersão no negócio do cliente
-2. Planejamento — escopo, arquitetura, cronograma e entregas
-3. Desenvolvimento — sprints curtas com entregas frequentes
-4. Testes — validação de qualidade, segurança e performance
-5. Implantação — deploy assistido, migração de dados e treinamento
-6. Evolução contínua — suporte, melhorias e novas funcionalidades
+1. Entendimento do projeto: imersão no negócio do cliente
+2. Planejamento: escopo, arquitetura, cronograma e entregas
+3. Desenvolvimento: sprints curtas com entregas frequentes
+4. Testes: validação de qualidade, segurança e performance
+5. Implantação: deploy assistido, migração de dados e treinamento
+6. Evolução contínua: suporte, melhorias e novas funcionalidades
 
 ## Perguntas frequentes
 
 ### Quanto custa um sistema sob medida?
-O investimento depende do escopo, das integrações e da complexidade. Após uma conversa inicial gratuita, a Nox apresenta uma proposta detalhada com valores e prazos transparentes. Projetos podem começar como MVP e evoluir por etapas.
+O investimento depende do escopo, das integrações e da complexidade. Após uma conversa inicial gratuita, a Nox apresenta uma proposta detalhada com valor e prazo. Projetos podem começar como MVP e evoluir por etapas.
 
 ### Quanto tempo leva para desenvolver um projeto?
 MVPs costumam levar de 4 a 8 semanas. Sistemas completos, como ERPs e plataformas SaaS, variam de 3 a 6 meses, com entregas incrementais ao longo do desenvolvimento.

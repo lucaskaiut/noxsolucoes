@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
-import { FinalCta } from "@/components/sections/final-cta";
-import { ButtonLink } from "@/components/ui/button-link";
+import { PageShell } from "@/components/layout/page-shell";
+import { Contact } from "@/components/sections/contact";
+import { JsonLd } from "@/components/seo/json-ld";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Container } from "@/components/ui/container";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { quietLinkClassName } from "@/components/ui/link-styles";
 import { caseStudies } from "@/lib/case-studies";
 import { buildCasesListJsonLd } from "@/lib/schema";
-import { links, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
-const pageTitle = "Cases de Sucesso | Projetos Reais de Software";
+const pageTitle = "Cases | Sistemas Desenvolvidos pela Nox";
 const pageDescription =
-  "Conheça projetos reais desenvolvidos pela Nox Soluções em Tecnologia: plataformas SaaS, CRMs com IA, sistemas de RH, gestão escolar e mais. Veja o desafio, a solução e os resultados de cada case.";
+  "Sistemas desenvolvidos pela Nox: plataformas SaaS, CRM com IA, RH, marketplace e gestão escolar. Veja o problema, o que foi construído e o que mudou em cada um.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -45,148 +45,53 @@ export const metadata: Metadata = {
 };
 
 export default function CasesPage() {
-  const jsonLd = buildCasesListJsonLd(caseStudies);
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <a
-        href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Pular para o conteúdo
-      </a>
-      <Header />
-      <main id="conteudo" className="flex-1">
-        <section
-          aria-labelledby="cases-heading"
-          className="pt-32 pb-16 sm:pt-40 sm:pb-20"
-        >
-          <Container>
-            <nav aria-label="Trilha de navegação" className="text-sm">
-              <ol className="flex items-center gap-2 text-slate-500">
-                <li>
-                  <Link
-                    href="/"
-                    className="transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
-                  >
-                    Início
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="font-medium text-slate-700">
-                  Cases
-                </li>
-              </ol>
-            </nav>
+    <PageShell>
+      <JsonLd data={buildCasesListJsonLd(caseStudies)} />
+      <div className="pt-24 pb-16 sm:pt-28 sm:pb-20">
+        <Container>
+          <Breadcrumb current="Cases" />
+          <h1 className="mt-10 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl">
+            Sistemas que a Nox desenvolveu
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+            Em cada um contamos qual era o problema, o que construímos e o que
+            mudou na operação.
+          </p>
 
-            <div className="mt-10 max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
-                Cases de sucesso
-              </p>
-              <h1
-                id="cases-heading"
-                className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl"
+          <ul className="mt-14 divide-y divide-line border-t border-line">
+            {caseStudies.map((caseStudy) => (
+              <li
+                key={caseStudy.slug}
+                className="grid gap-x-12 gap-y-5 py-10 lg:grid-cols-[3fr_2fr] lg:items-center"
               >
-                Projetos reais que geram resultado todos os dias
-              </h1>
-              <p className="mt-5 text-lg leading-relaxed text-slate-600">
-                Cada case abaixo é um projeto desenvolvido pela{" "}
-                {site.name}: o problema que o cliente enfrentava, a solução que
-                construímos e os resultados alcançados. Do agendamento com IA no
-                WhatsApp à gestão escolar sem papel.
-              </p>
-            </div>
-          </Container>
-        </section>
-
-        <section aria-label="Lista de cases" className="pb-20 sm:pb-28">
-          <Container>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {caseStudies.map((caseStudy) => (
-                <article
-                  key={caseStudy.slug}
-                  className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md shadow-slate-900/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-slate-900/10"
-                >
-                  <Link
-                    href={`/cases/${caseStudy.slug}`}
-                    aria-label={`Ver case ${caseStudy.title}`}
-                    className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-                  >
-                    <Image
-                      src={caseStudy.coverImage}
-                      alt={`Tela do sistema ${caseStudy.title}`}
-                      width={960}
-                      height={456}
-                      className="aspect-video w-full object-cover object-top"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </Link>
-                  <div className="flex flex-1 flex-col p-6">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-brand-600">
-                      {caseStudy.category}
-                    </span>
-                    <h2 className="mt-2 text-lg font-semibold text-slate-900">
-                      {caseStudy.title}
-                    </h2>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                      {caseStudy.shortDescription}
-                    </p>
-                    <ul
-                      className="mt-4 flex flex-wrap gap-2 pt-1"
-                      aria-label="Tecnologias utilizadas"
-                    >
-                      {caseStudy.technologies.slice(0, 5).map((technology) => (
-                        <li
-                          key={technology}
-                          className="rounded-full bg-ice-100 px-2.5 py-1 text-xs font-medium text-slate-600"
-                        >
-                          {technology}
-                        </li>
-                      ))}
-                    </ul>
+                <Image
+                  src={caseStudy.coverImage}
+                  alt={`Tela do ${caseStudy.title}`}
+                  width={1920}
+                  height={912}
+                  className="w-full rounded border border-line"
+                  sizes="(max-width: 1024px) 100vw, 624px"
+                />
+                <article>
+                  <h2 className="text-2xl font-medium text-ink">
                     <Link
                       href={`/cases/${caseStudy.slug}`}
-                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+                      className={quietLinkClassName}
                     >
-                      Ver case
-                      <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      {caseStudy.title}
                     </Link>
-                  </div>
+                  </h2>
+                  <p className="mt-3 leading-relaxed">
+                    {caseStudy.shortDescription}
+                  </p>
                 </article>
-              ))}
-            </div>
-
-            <div className="mt-16 rounded-2xl bg-white p-8 text-center shadow-md shadow-slate-900/5 sm:p-12">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Seu projeto pode ser o próximo case
-              </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-                Conte o que você precisa construir e receba uma proposta sob
-                medida, sem compromisso.
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <ButtonLink
-                  href={links.email}
-                  data-analytics-event="generate_lead"
-                  data-analytics-payload={JSON.stringify({ source: "cases_list" })}
-                >
-                  Solicitar orçamento
-                  <ArrowRightIcon className="h-4 w-4" />
-                </ButtonLink>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        <FinalCta />
-      </main>
-      <Footer />
-    </>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
+      <Contact analyticsPayload={{ source: "cases_list" }} />
+    </PageShell>
   );
 }

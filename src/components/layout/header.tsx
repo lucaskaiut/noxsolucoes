@@ -21,7 +21,7 @@ export function Header({ variant = "default" }: HeaderProps) {
   const isCampaign = variant === "campaign";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-white/50 shadow-sm shadow-slate-900/5 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
       <Container className="flex h-16 items-center justify-between">
         <Logo
           priority
@@ -37,7 +37,7 @@ export function Header({ variant = "default" }: HeaderProps) {
             aria-label="Falar no WhatsApp sobre um projeto"
             data-analytics-event="generate_lead"
             data-analytics-payload={whatsappPayload}
-            className="px-4 py-3.5 text-xs sm:px-5 sm:py-2.5 sm:text-sm"
+            size="sm"
           >
             <WhatsAppIcon className="h-4 w-4" />
             <span className="sm:hidden">WhatsApp</span>
@@ -46,12 +46,12 @@ export function Header({ variant = "default" }: HeaderProps) {
         ) : (
           <>
             <nav aria-label="Navegação principal" className="hidden lg:block">
-              <ul className="flex items-center gap-7">
+              <ul className="flex items-center gap-8">
                 {nav.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+                      className="text-base text-body transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
                     >
                       {item.label}
                     </a>
@@ -61,8 +61,8 @@ export function Header({ variant = "default" }: HeaderProps) {
             </nav>
 
             <div className="hidden lg:block">
-              <ButtonLink href={links.email} className="px-5 py-2.5">
-                Solicitar orçamento
+              <ButtonLink href={links.email} size="sm">
+                Pedir orçamento
               </ButtonLink>
             </div>
 
@@ -72,7 +72,7 @@ export function Header({ variant = "default" }: HeaderProps) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-900/5 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-brand-600 lg:hidden"
+              className="-mr-2 rounded p-2 text-ink focus-visible:outline-2 focus-visible:outline-brand-600 lg:hidden"
             >
               {open ? (
                 <CloseIcon className="h-6 w-6" />
@@ -88,15 +88,15 @@ export function Header({ variant = "default" }: HeaderProps) {
         <nav
           id="mobile-menu"
           aria-label="Navegação móvel"
-          className="bg-white/90 shadow-lg shadow-slate-900/10 backdrop-blur-xl lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white lg:hidden"
         >
-          <Container className="flex flex-col gap-1 py-4">
+          <Container className="flex flex-col py-4">
             {nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium text-slate-600 hover:bg-slate-900/5 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-brand-600"
+                className="py-3 text-lg text-ink focus-visible:outline-2 focus-visible:outline-brand-600"
               >
                 {item.label}
               </a>
@@ -106,7 +106,7 @@ export function Header({ variant = "default" }: HeaderProps) {
               className="mt-3 w-full"
               onClick={() => setOpen(false)}
             >
-              Solicitar orçamento
+              Pedir orçamento
             </ButtonLink>
           </Container>
         </nav>

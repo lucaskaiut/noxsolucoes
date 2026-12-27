@@ -9,7 +9,7 @@ export function ConsentPreferencesButton() {
     <button
       type="button"
       onClick={resetConsent}
-      className={buttonClassName("primary", "px-5 py-2.5")}
+      className={buttonClassName("secondary")}
     >
       Alterar preferências de cookies
     </button>

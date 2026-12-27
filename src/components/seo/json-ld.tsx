@@ -1,13 +1,13 @@
-import { buildJsonLdGraph } from "@/lib/schema";
+interface JsonLdProps {
+  data: object;
+}
 
-export function JsonLd() {
-  const graph = buildJsonLdGraph();
-
+export function JsonLd({ data }: JsonLdProps) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
       }}
     />
   );

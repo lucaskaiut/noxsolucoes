@@ -28,9 +28,9 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Preferências de cookies"
-      className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-2xl rounded-2xl bg-white p-5 shadow-xl shadow-slate-900/15 sm:flex sm:items-center sm:gap-6"
+      className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-2xl rounded border border-field bg-white p-5 sm:flex sm:items-center sm:gap-6"
     >
-      <p className="text-sm leading-relaxed text-slate-600">
+      <p className="text-sm leading-relaxed text-body">
         Usamos cookies para medir o desempenho do site e dos nossos anúncios.
         Você pode aceitar ou recusar; o site funciona normalmente nos dois casos.{" "}
         <Link
@@ -44,14 +44,14 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => choose("denied")}
-          className={buttonClassName("ghost", "px-4 py-2.5")}
+          className={buttonClassName("ghost", "", "sm")}
         >
           Recusar
         </button>
         <button
           type="button"
           onClick={() => choose("granted")}
-          className={buttonClassName("primary", "px-5 py-2.5")}
+          className={buttonClassName("primary", "", "sm")}
         >
           Aceitar
         </button>

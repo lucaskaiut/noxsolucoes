@@ -51,11 +51,11 @@ src/
 │   ├── robots.ts         # robots.txt gerado
 │   └── sitemap.ts        # sitemap.xml gerado
 ├── components/
-│   ├── layout/           # Header (client) e Footer
-│   ├── sections/         # Hero, Serviços, Diferenciais, Processo,
-│   │                     # Tecnologias, Projetos, Depoimentos, FAQ, CTA final
+│   ├── blog/             # Lista de artigos, paginação e índice do artigo
+│   ├── layout/           # PageShell (cabeçalho + conteúdo + rodapé), Header, Footer
+│   ├── sections/         # Hero, Serviços, Projetos, Processo, Avaliações, FAQ, Contato
 │   ├── seo/              # Componente JSON-LD
-│   └── ui/               # Container, ButtonLink, SectionHeading, ícones SVG
+│   └── ui/               # Section, DetailList, FaqList, Breadcrumb, ButtonLink, ícones
 └── lib/
     ├── site.ts           # Dados da empresa, links e navegação
     ├── data.ts           # Conteúdo tipado das seções
@@ -75,13 +75,29 @@ public/
 - HTML semântico (`header`, `nav`, `main`, `section`, `article`, `footer`) com `h1` único
 - Página 100% estática (SSG) para máxima performance
 
+## Padrão visual e de texto
+
+O site evita os clichês de página gerada por IA. Ao criar ou editar uma página:
+
+**Visual**
+- Título alinhado à esquerda, sem rótulo ("eyebrow") nem pílula acima dele.
+- Listas em linhas (`DetailList`) no lugar de grades de cards iguais com ícone.
+- Roxo (`brand-600`, o da logo) só em botões e links. Sem gradiente, sombra, vidro ou animação de entrada.
+- Prova é tela real de sistema, não número solto ("10+ projetos").
+
+**Texto**
+- Dizer o que é feito e como. Se a frase serve para qualquer empresa de software, cortar.
+- Sem "transformamos ideias", "soluções completas", "ponta a ponta", "impulsionar", "de verdade".
+- Sem "não é X, é Y", sem trio automático de adjetivos e sem travessão no meio da frase.
+- Só publicar número com fonte ou que a Nox possa comprovar.
+
 ## Landing page de campanha
 
 A rota `/desenvolvimento-de-sistemas` é uma landing page de conversão para campanhas de Google Ads focada em desenvolvimento de sistemas sob medida. Ela usa o mesmo layout, tokens e componentes do site, com uma variante simplificada do cabeçalho (`<Header variant="campaign" />`).
 
 - Conteúdo: `src/lib/system-development-landing.ts`
 - Conversão: botões de WhatsApp (`links.whatsapp`), com o evento `generate_lead` disparado no clique.
-- Não há formulário próprio na página. O contato acontece diretamente pelo WhatsApp.
+- Formulário curto no topo (`src/components/sections/lead-form.tsx`), ao lado do título no computador.
 - A rota entra automaticamente no `sitemap.xml` por meio da lista `serviceLinks` em `src/lib/service-pages.ts`.
 
 ### Google Ads e atribuição de leads
@@ -140,10 +156,10 @@ Nada mais é necessário. Automaticamente o novo case:
 - aparece na **listagem** `/cases` e ganha página própria em `/cases/<slug>` (via `generateStaticParams`);
 - entra no **sitemap** `/sitemap.xml` (o `CasesRoutesProvider` em `src/seo/sitemap/` lê o array);
 - gera **metadata** completa (title, description, keywords, canonical, Open Graph, Twitter) e **JSON-LD** `TechArticle` com breadcrumb (via `generateMetadata` e `buildCaseStudyJsonLd`);
-- dispara os **eventos de analytics**: `view_case` ao abrir a página, `generate_lead` no CTA de orçamento e `contact` no botão de WhatsApp (motor em `src/analytics/`);
+- dispara os **eventos de analytics**: `view_case` ao abrir a página, `generate_lead` no pedido de orçamento e `contact` no botão de WhatsApp (motor em `src/analytics/`);
 - é **indexável** por buscadores e LLMs (SSG + dados estruturados). Opcional: citar o case em `public/llms.txt`.
 
-Para exibir o card também na home (seção Projetos), adicione `slug` ao item correspondente em `cases` de `src/lib/data.ts`.
+Para exibir também na home, inclua o slug em `featuredCaseSlugs` (com imagem) ou um item em `otherProjects` (só texto), em `src/lib/data.ts`.
 
 ## Deploy
 

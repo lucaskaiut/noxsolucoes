@@ -1,7 +1,9 @@
+import Image from "next/image";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { HeroCarousel } from "@/components/sections/hero-carousel";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { textLinkClassName } from "@/components/ui/link-styles";
 import { links, site } from "@/lib/site";
 
 export function Hero() {
@@ -9,51 +11,55 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-20"
     >
-      <Container className="relative">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-xs font-semibold tracking-wide text-brand-700 shadow-sm shadow-slate-900/5 backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-600" />
-            Software house em {site.locality} — atendimento em todo o Brasil
+      <Container>
+        <h1
+          id="hero-heading"
+          className="max-w-4xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-ink sm:text-6xl"
+        >
+          Software sob medida para a rotina da sua empresa
+        </h1>
+        <div className="mt-6 grid gap-x-12 gap-y-8 lg:grid-cols-[3fr_2fr] lg:items-end">
+          <p className="max-w-2xl text-lg leading-relaxed sm:text-xl">
+            A Nox é uma software house de {site.locality}. Desde{" "}
+            {site.foundingYear}, desenvolvemos sistemas web, aplicativos,
+            integrações e agentes de IA para empresas de todo o Brasil.
           </p>
-
-          <h1
-            id="hero-heading"
-            className="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
-          >
-            Transformamos ideias em{" "}
-            <span className="text-brand-600">soluções digitais</span> que
-            impulsionam negócios
-          </h1>
-
-          <p className="animate-fade-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 [animation-delay:200ms] sm:text-lg">
-            A {site.name} desenvolve sistemas web, aplicativos, integrações e
-            soluções com inteligência artificial sob medida para empresas que
-            querem crescer com tecnologia de ponta.
-          </p>
-
-          <div className="animate-fade-up mt-10 flex flex-col items-center justify-center gap-4 [animation-delay:300ms] sm:flex-row">
-            <ButtonLink href={links.email} className="w-full sm:w-auto">
-              Solicitar orçamento
-              <ArrowRightIcon className="h-4 w-4" />
-            </ButtonLink>
+          <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <ButtonLink
               href={links.whatsapp}
-              variant="secondary"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto"
             >
-              <WhatsAppIcon className="h-4 w-4 text-emerald-600" />
+              <WhatsAppIcon className="h-4 w-4" />
               Falar no WhatsApp
+            </ButtonLink>
+            <ButtonLink href={links.email} variant="secondary">
+              Pedir orçamento
             </ButtonLink>
           </div>
         </div>
 
-        <div className="relative mx-auto mt-16 max-w-5xl sm:mt-20">
-          <HeroCarousel />
-        </div>
+        <figure className="mt-12 sm:mt-16">
+          <Image
+            src="/images/vigia.png"
+            alt="Painel de monitoramento do Vigia: mapa de Curitiba com os veículos rastreados e a lista de placas ao lado"
+            width={1920}
+            height={912}
+            preload
+            fetchPriority="high"
+            className="w-full rounded border border-line"
+            sizes="(max-width: 1152px) 100vw, 1088px"
+          />
+          <figcaption className="mt-3 text-sm text-muted">
+            Vigia, sistema para empresas de rastreamento veicular desenvolvido
+            pela Nox.{" "}
+            <Link href="/cases/vigia" className={textLinkClassName}>
+              Ver o case
+            </Link>
+          </figcaption>
+        </figure>
       </Container>
     </section>
   );
