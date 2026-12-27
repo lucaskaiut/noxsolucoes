@@ -102,7 +102,7 @@ export const systemDevelopmentLanding = {
     linkLabel: "Prefiro enviar uma mensagem",
     title: "Conte o que você precisa",
     description:
-      "Poucas linhas bastam. Respondemos por WhatsApp, telefone ou e-mail.",
+      "Poucas linhas já bastam para começar.",
   },
   finalCta: {
     title: "Fale com quem vai desenvolver o seu sistema",

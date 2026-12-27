@@ -93,7 +93,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             items={[{ label: "Blog", href: "/blog" }]}
             current={categoryName}
           />
-          <h1 className="mt-10 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl">
+          <h1 className="mt-10 max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.035em] text-balance text-ink sm:text-5xl">
             {categoryName}
           </h1>
           <div className="mt-12">

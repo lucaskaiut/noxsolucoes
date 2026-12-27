@@ -94,23 +94,28 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           />
           <h1
             id="case-heading"
-            className="mt-10 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl"
+            className="mt-10 max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.035em] text-balance text-ink sm:text-5xl"
           >
             {caseStudy.title}
           </h1>
           <p className="mt-3 max-w-2xl text-xl leading-snug text-ink">
             {caseStudy.tagline}
           </p>
-          <Image
-            src={caseStudy.coverImage}
-            alt={`Tela do ${caseStudy.title}`}
-            width={1918}
-            height={912}
-            preload
-            fetchPriority="high"
-            className="mt-10 w-full rounded border border-line"
-            sizes="(max-width: 1152px) 100vw, 1088px"
-          />
+          <div
+            className="mt-10 rounded-3xl p-3 sm:rounded-[2.5rem] sm:p-12"
+            style={{ backgroundColor: caseStudy.color }}
+          >
+            <Image
+              src={caseStudy.coverImage}
+              alt={`Tela do ${caseStudy.title}`}
+              width={1918}
+              height={912}
+              preload
+              fetchPriority="high"
+              className="w-full rounded-xl shadow-2xl shadow-ink/20 sm:rounded-2xl"
+              sizes="(max-width: 1152px) 100vw, 992px"
+            />
+          </div>
           <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-[2fr_1fr]">
             <p className="max-w-prose text-lg leading-relaxed">
               {caseStudy.description}
@@ -150,7 +155,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     alt={`${caseStudy.title}: ${item.caption}`}
                     width={1920}
                     height={1200}
-                    className="w-full rounded border border-line"
+                    className="w-full rounded-2xl shadow-xl shadow-ink/10"
                     sizes={
                       gallery.length > 1
                         ? "(max-width: 640px) 100vw, 528px"
@@ -168,9 +173,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       ) : null}
 
       <Section headingId="resultados-heading" title="O que mudou" tone="wash">
-        <ul className="divide-y divide-line border-y border-line text-lg text-ink">
+        <ul className="grid gap-3 text-lg text-ink">
           {caseStudy.results.map((result) => (
-            <li key={result} className="py-4">
+            <li key={result} className="rounded-2xl bg-white px-6 py-5">
               {result}
             </li>
           ))}

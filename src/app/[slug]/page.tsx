@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { DetailList } from "@/components/ui/detail-list";
+import { Eclipse } from "@/components/ui/eclipse";
 import { FaqList } from "@/components/ui/faq-list";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
@@ -68,17 +69,18 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <JsonLd data={buildServicePageJsonLd(page)} />
       <section
         aria-labelledby="service-heading"
-        className="pt-24 pb-16 sm:pt-28 sm:pb-20"
+        className="relative mx-2 mt-20 overflow-hidden rounded-[2rem] bg-tint pt-8 pb-14 sm:mx-4 sm:rounded-[2.5rem] sm:pt-10 sm:pb-20"
       >
-        <Container>
+        <Eclipse className="-right-52 -bottom-24 hidden w-[40rem] text-brand-600 lg:block" />
+        <Container className="relative">
           <Breadcrumb current={page.navLabel} />
           <h1
             id="service-heading"
-            className="mt-10 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl"
+            className="mt-10 max-w-2xl text-4xl leading-[1.08] font-medium tracking-[-0.035em] text-balance text-ink sm:text-5xl"
           >
             {page.headline}
           </h1>
-          <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed">
+          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed">
             {page.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -92,7 +94,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               <WhatsAppIcon className="h-4 w-4" />
               Falar no WhatsApp
             </ButtonLink>
-            <ButtonLink href={links.email} variant="secondary">
+            <ButtonLink href={links.email} variant="light">
               Pedir orçamento
             </ButtonLink>
           </div>
@@ -102,7 +104,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <Section
         headingId="entregas-heading"
         title="O que entregamos"
-        tone="wash"
         description={
           <p>
             Costumamos usar{" "}
@@ -110,17 +111,20 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </p>
         }
       >
-        <ul className="divide-y divide-line border-y border-line text-lg text-ink">
+        <ul className="grid gap-3 text-lg text-ink">
           {page.deliverables.map((item) => (
-            <li key={item} className="py-4">
+            <li key={item} className="rounded-2xl bg-wash px-6 py-5">
               {item}
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section headingId="abordagem-heading" title="Como a Nox faz">
-        <DetailList items={page.approach} />
+      <Section headingId="abordagem-heading" title="Como a Nox faz" layout="top" tone="wash">
+        <DetailList
+          items={page.approach}
+          columns={page.approach.length === 3 ? 3 : 4}
+        />
       </Section>
 
       <Section headingId="faq-servico-heading" title="Perguntas frequentes">

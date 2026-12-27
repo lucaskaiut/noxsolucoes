@@ -12,6 +12,12 @@ export const services: Service[] = [
     href: "/desenvolvimento-de-sistemas",
   },
   {
+    title: "Inteligência artificial",
+    description:
+      "Agentes que atendem no WhatsApp, qualificam contatos e agendam horários, com passagem para uma pessoa quando precisa.",
+    href: "/inteligencia-artificial",
+  },
+  {
     title: "Aplicativos mobile",
     description:
       "Apps para Android e iOS em React Native, com painel administrativo e publicação nas lojas.",
@@ -22,12 +28,6 @@ export const services: Service[] = [
     description:
       "Seu ERP, e-commerce, WhatsApp e meio de pagamento trocando dados sem ninguém digitar duas vezes.",
     href: "/integracoes",
-  },
-  {
-    title: "Inteligência artificial",
-    description:
-      "Agentes que atendem no WhatsApp, qualificam contatos e agendam horários, com passagem para uma pessoa quando precisa.",
-    href: "/inteligencia-artificial",
   },
   {
     title: "Consultoria",
@@ -89,50 +89,7 @@ export const technologies: string[] = [
 ];
 
 /** Cases com imagem na home. O texto vem de `case-studies.ts`. */
-export const featuredCaseSlugs = ["eywa", "vulcano"] as const;
-
-export interface Project {
-  title: string;
-  description: string;
-  slug?: string;
-}
-
-export const otherProjects: Project[] = [
-  {
-    title: "Toth CRM",
-    description: "CRM com funil Kanban e agente de IA que atende pelo WhatsApp.",
-    slug: "toth-crm",
-  },
-  {
-    title: "Nox Agenda",
-    description:
-      "Agendamento online para salões, barbearias e clínicas, com atendimento por IA no WhatsApp.",
-    slug: "nox-agenda",
-  },
-  {
-    title: "Atena",
-    description:
-      "Gestão de projetos com Kanban, Gantt e registro de horas para várias empresas.",
-    slug: "atena",
-  },
-  {
-    title: "eMatrícula",
-    description: "Matrícula online para instituições de ensino.",
-    slug: "ematricula",
-  },
-  {
-    title: "Horus",
-    description: "Registro e busca de logs de aplicações, com OpenSearch.",
-  },
-  {
-    title: "Tasks Automation",
-    description: "Automação de tarefas com acompanhamento em tempo real.",
-  },
-  {
-    title: "Monensure",
-    description: "Controle financeiro pessoal de receitas e despesas.",
-  },
-];
+export const featuredCaseSlugs = ["eywa", "vigia", "toth-crm", "ematricula"] as const;
 
 export interface Faq {
   question: string;

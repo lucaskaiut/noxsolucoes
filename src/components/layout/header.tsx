@@ -21,7 +21,7 @@ export function Header({ variant = "default" }: HeaderProps) {
   const isCampaign = variant === "campaign";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
+    <header className="fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-lg">
       <Container className="flex h-16 items-center justify-between">
         <Logo
           priority
@@ -72,7 +72,7 @@ export function Header({ variant = "default" }: HeaderProps) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
-              className="-mr-2 rounded p-2 text-ink focus-visible:outline-2 focus-visible:outline-brand-600 lg:hidden"
+              className="-mr-2 rounded-full p-2 text-ink focus-visible:outline-2 focus-visible:outline-brand-600 lg:hidden"
             >
               {open ? (
                 <CloseIcon className="h-6 w-6" />
@@ -88,7 +88,7 @@ export function Header({ variant = "default" }: HeaderProps) {
         <nav
           id="mobile-menu"
           aria-label="Navegação móvel"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-3xl bg-white shadow-xl shadow-ink/10 lg:hidden"
         >
           <Container className="flex flex-col py-4">
             {nav.map((item) => (

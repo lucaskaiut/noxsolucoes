@@ -105,7 +105,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
           <div className="mt-10 flex gap-12 lg:justify-between">
             <div className="min-w-0 flex-1 lg:max-w-2xl">
-              <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl">
+              <h1 className="text-4xl leading-[1.08] font-medium tracking-[-0.035em] text-balance text-ink sm:text-5xl">
                 {post.title}
               </h1>
               {post.excerpt ? (
@@ -138,7 +138,7 @@ export default async function PostPage({ params }: PostPageProps) {
                   width={1200}
                   height={630}
                   preload
-                  className="mt-10 w-full rounded"
+                  className="mt-10 w-full rounded-3xl"
                   sizes="(max-width: 1024px) 100vw, 672px"
                 />
               ) : null}
@@ -155,7 +155,7 @@ export default async function PostPage({ params }: PostPageProps) {
               {adjacentPosts.prev || adjacentPosts.next ? (
                 <nav
                   aria-label="Navegação entre artigos"
-                  className="mt-14 space-y-4 border-t border-line pt-8"
+                  className="mt-14 space-y-5"
                 >
                   {adjacentPosts.prev ? (
                     <p>
@@ -182,7 +182,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 </nav>
               ) : null}
 
-              <p className="mt-10 border-t border-line pt-8 leading-relaxed">
+              <p className="mt-12 rounded-3xl bg-tint p-7 leading-relaxed">
                 {site.description}{" "}
                 <Link href="/cases" className={textLinkClassName}>
                   Veja os cases

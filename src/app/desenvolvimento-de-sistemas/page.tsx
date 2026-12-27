@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
+import { CaseCard } from "@/components/sections/case-card";
 import { GoogleReviews } from "@/components/sections/google-reviews";
 import { LeadForm } from "@/components/sections/lead-form";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { DetailList } from "@/components/ui/detail-list";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { quietLinkClassName, textLinkClassName } from "@/components/ui/link-styles";
+import { textLinkClassName } from "@/components/ui/link-styles";
 import { Section } from "@/components/ui/section";
 import { getCaseStudy } from "@/lib/case-studies";
 import { technologies } from "@/lib/data";
@@ -71,7 +71,7 @@ export default function SystemDevelopmentPage() {
             <div className="lg:pt-10">
               <h1
                 id="hero-heading"
-                className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-ink sm:text-5xl"
+                className="text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-balance text-ink sm:text-5xl"
               >
                 {content.hero.title}
               </h1>
@@ -124,28 +124,19 @@ export default function SystemDevelopmentPage() {
         headingId="problemas-heading"
         title="Quando vale ter um sistema próprio"
         tone="wash"
+        layout="top"
       >
-        <DetailList items={content.problems} />
+        <DetailList items={content.problems} columns={3} />
       </Section>
 
       <Section headingId="experiencia-heading" title="Sistemas que já desenvolvemos" layout="top">
-        <ul className="grid gap-x-8 gap-y-10 md:grid-cols-3">
+        <ul className="grid gap-x-6 gap-y-12 md:grid-cols-3">
           {cases.map((item) => (
             <li key={item.slug}>
-              <Image
-                src={item.coverImage}
-                alt={`Tela do ${item.title}`}
-                width={1920}
-                height={912}
-                className="w-full rounded border border-line"
-                sizes="(max-width: 768px) 100vw, 352px"
+              <CaseCard
+                caseStudy={item}
+                sizes="(max-width: 768px) 90vw, 330px"
               />
-              <h3 className="mt-4 text-lg font-medium text-ink">
-                <Link href={`/cases/${item.slug}`} className={quietLinkClassName}>
-                  {item.title}
-                </Link>
-              </h3>
-              <p className="mt-1.5 leading-relaxed">{item.shortDescription}</p>
             </li>
           ))}
         </ul>
@@ -159,17 +150,18 @@ export default function SystemDevelopmentPage() {
       <Section
         headingId="solucoes-heading"
         title="O que desenvolvemos"
+        layout="top"
         description={
           <p>
             Trabalhamos com {new Intl.ListFormat("pt-BR").format(technologies)}.
           </p>
         }
       >
-        <DetailList items={content.solutions} />
+        <DetailList items={content.solutions} columns={3} />
       </Section>
 
-      <Section headingId="processo-heading" title="Como funciona">
-        <DetailList as="ol" items={content.steps} />
+      <Section headingId="processo-heading" title="Como funciona" layout="top">
+        <DetailList as="ol" items={content.steps} columns={4} />
       </Section>
 
       <GoogleReviews />
@@ -178,7 +170,7 @@ export default function SystemDevelopmentPage() {
         <Container>
           <h2
             id="cta-heading"
-            className="max-w-2xl text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl"
+            className="max-w-2xl text-3xl font-medium tracking-[-0.03em] text-balance text-ink sm:text-5xl"
           >
             {content.finalCta.title}
           </h2>

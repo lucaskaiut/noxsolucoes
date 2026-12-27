@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
 import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { site } from "@/lib/site";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin"],
   display: "swap",
 });
@@ -95,7 +95,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${archivo.variable} h-full antialiased`}
+      className={`${onest.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-body">
         <AnalyticsTracker />

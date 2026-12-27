@@ -9,11 +9,11 @@ interface PostListProps {
 
 export function PostList({ posts, headingLevel: Heading = "h2" }: PostListProps) {
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="-mx-4 space-y-1 sm:-mx-7">
       {posts.map((post) => (
         <li
           key={post.slug}
-          className="grid gap-x-8 gap-y-2 py-7 sm:grid-cols-[10rem_1fr]"
+          className="grid gap-x-8 gap-y-2 rounded-3xl px-4 py-6 transition-colors hover:bg-wash sm:grid-cols-[9rem_1fr] sm:px-7"
         >
           <p className="text-sm leading-relaxed text-muted sm:pt-1">
             <time dateTime={post.published_at}>
@@ -29,7 +29,7 @@ export function PostList({ posts, headingLevel: Heading = "h2" }: PostListProps)
             </span>
           </p>
           <article>
-            <Heading className="text-xl font-medium text-balance text-ink">
+            <Heading className="text-xl font-medium tracking-tight text-balance text-ink">
               <Link href={`/blog/${post.slug}`} className={quietLinkClassName}>
                 {post.title}
               </Link>

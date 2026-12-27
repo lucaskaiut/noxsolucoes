@@ -28,7 +28,7 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Preferências de cookies"
-      className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-2xl rounded border border-field bg-white p-5 sm:flex sm:items-center sm:gap-6"
+      className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-2xl rounded-3xl bg-white p-6 shadow-2xl shadow-ink/20 sm:flex sm:items-center sm:gap-6"
     >
       <p className="text-sm leading-relaxed text-body">
         Usamos cookies para medir o desempenho do site e dos nossos anúncios.

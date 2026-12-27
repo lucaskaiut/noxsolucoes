@@ -40,7 +40,7 @@ export default async function BlogPage({
       <div className="pt-24 pb-16 sm:pt-28 sm:pb-20">
         <Container>
           <Breadcrumb current="Blog" />
-          <h1 className="mt-10 text-4xl leading-[1.1] font-semibold tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-10 text-4xl leading-[1.08] font-medium tracking-[-0.035em] text-ink sm:text-5xl">
             Blog
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed">

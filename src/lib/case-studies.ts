@@ -10,6 +10,8 @@ export interface CaseStudy {
   results: string[];
   technologies: string[];
   coverImage: string;
+  /** Fundo do painel onde a tela aparece, na cor do produto. */
+  color: string;
   gallery?: Array<{ src: string; caption: string }>;
   keywords: string[];
   publishedAt: string;
@@ -50,6 +52,7 @@ export const caseStudies: CaseStudy[] = [
       "OpenAI",
     ],
     coverImage: "/images/vigia.png",
+    color: "#dfe3fb",
     gallery: [
       { src: "/images/vigia-crm-kanban.png", caption: "CRM com funil de leads em Kanban e atendimento com IA" },
     ],
@@ -95,6 +98,7 @@ export const caseStudies: CaseStudy[] = [
       "Asaas",
     ],
     coverImage: "/images/eywa.png",
+    color: "#dbe9e0",
     gallery: [
       { src: "/images/eywa-profissionais.png", caption: "Busca de terapeutas com filtros por especialidade e disponibilidade" },
       { src: "/images/eywa-perfil.png", caption: "Perfil do terapeuta com preços, especialidades e atendimento imediato" },
@@ -142,6 +146,7 @@ export const caseStudies: CaseStudy[] = [
       "OpenAI",
     ],
     coverImage: "/images/nox-agenda.png",
+    color: "#eadcf8",
     keywords: [
       "sistema de agendamento online",
       "SaaS de agendamentos",
@@ -183,6 +188,7 @@ export const caseStudies: CaseStudy[] = [
       "Redis",
     ],
     coverImage: "/images/toth-crm.png",
+    color: "#cfd4f6",
     keywords: [
       "CRM com inteligência artificial",
       "CRM integrado ao WhatsApp",
@@ -215,6 +221,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     technologies: ["React", "TypeScript", "Laravel", "MySQL", "Docker"],
     coverImage: "/images/vulcano.png",
+    color: "#ecd3fa",
     keywords: [
       "sistema de RH",
       "gestão de colaboradores PJ",
@@ -247,6 +254,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     technologies: ["Next.js", "TypeScript", "Laravel", "MySQL", "Redis"],
     coverImage: "/images/atena.png",
+    color: "#d5e4f7",
     keywords: [
       "gestão de projetos",
       "plataforma SaaS multi-tenant",
@@ -279,6 +287,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     technologies: ["Next.js", "React", "Laravel", "MySQL"],
     coverImage: "/images/ematricula.png",
+    color: "#c5d3f0",
     keywords: [
       "sistema de matrícula online",
       "gestão escolar",

@@ -118,7 +118,7 @@ export function TableOfContentsMobile({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between rounded border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-wash"
+        className="flex w-full items-center justify-between rounded-2xl bg-wash px-5 py-4 text-sm font-medium text-ink transition-colors hover:bg-tint"
         aria-expanded={isOpen}
       >
         <span>
@@ -153,7 +153,7 @@ export function TableOfContentsMobile({
         </svg>
       </button>
       {isOpen && (
-        <ul className="mt-2 space-y-0.5 rounded border border-line bg-white p-2">
+        <ul className="mt-2 space-y-0.5 rounded-2xl bg-wash p-2">
           {visibleHeadings.map((heading) => (
             <li key={heading.id}>
               <button
@@ -162,7 +162,7 @@ export function TableOfContentsMobile({
                   scrollToHeading(heading.id);
                   setIsOpen(false);
                 }}
-                className={`block w-full rounded py-1.5 text-left text-sm transition-colors hover:bg-wash ${
+                className={`block w-full rounded-xl py-1.5 text-left text-sm transition-colors hover:bg-tint ${
                   heading.level === 3 ? "pl-8" : "pl-4"
                 } ${
                   activeId === heading.id

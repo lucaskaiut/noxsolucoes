@@ -12,7 +12,7 @@ import { links } from "@/lib/site";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputClassName =
-  "mt-1.5 block w-full rounded border border-field bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/30";
+  "mt-1.5 block w-full rounded-xl border border-field bg-white px-4 py-3 text-base text-ink placeholder:text-muted focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600/30";
 const labelClassName = "block text-sm font-medium text-ink";
 
 const SEGMENTS = [
@@ -84,7 +84,7 @@ export function WhatsAppAiLeadForm() {
     return (
       <div
         role="status"
-        className="rounded border border-line bg-white p-6 sm:p-8"
+        className="rounded-3xl bg-tint p-6 sm:p-8"
       >
         <h3 className="text-lg font-medium text-ink">
           Pedido recebido
@@ -100,7 +100,7 @@ export function WhatsAppAiLeadForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded border border-line bg-white p-5 sm:p-7"
+      className="rounded-3xl bg-tint p-6 sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { DetailList } from "@/components/ui/detail-list";
+import { Eclipse } from "@/components/ui/eclipse";
 import { FaqList } from "@/components/ui/faq-list";
 import { Section } from "@/components/ui/section";
 import { buildServiceLandingJsonLd } from "@/lib/schema";
@@ -158,23 +159,26 @@ export default function WhatsAppAiLandingPage() {
       <section
         id="inicio"
         aria-labelledby="hero-heading"
-        className="pt-28 pb-16 sm:pt-36 sm:pb-20"
+        className="relative mx-2 mt-20 mb-2 overflow-hidden rounded-[2rem] bg-night py-16 sm:mx-4 sm:mb-4 sm:rounded-[2.5rem] sm:py-24"
       >
-        <Container>
+        <Eclipse className="-top-36 -right-44 w-80 text-brand-600 sm:-top-64 sm:-right-64 sm:w-[44rem] lg:-top-52 lg:-right-56 lg:w-[46rem]" />
+        <Container className="relative">
           <h1
             id="hero-heading"
-            className="max-w-4xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-ink sm:text-6xl"
+            className="max-w-3xl text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-balance text-white sm:text-6xl"
           >
             Responda cada lead no WhatsApp em menos de 1 minuto, 24 horas por dia
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">
             Em até 7 dias, colocamos no ar o atendimento da sua empresa na API
             oficial do WhatsApp, com um agente de IA e o Toth CRM. Nós fazemos
             toda a configuração.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#diagnostico">Pedir diagnóstico gratuito</ButtonLink>
-            <ButtonLink href="#planos" variant="secondary">
+            <ButtonLink href="#diagnostico" variant="light">
+              Pedir diagnóstico gratuito
+            </ButtonLink>
+            <ButtonLink href="#planos" variant="outline">
               Ver planos e preços
             </ButtonLink>
           </div>
@@ -186,16 +190,15 @@ export default function WhatsAppAiLandingPage() {
         title="Quanto custa demorar para responder"
         tone="wash"
       >
-        <dl className="divide-y divide-line border-y border-line">
+        <dl className="space-y-10">
           {DELAY_STATS.map((stat) => (
-            <div
-              key={stat.value}
-              className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[11rem_1fr]"
-            >
-              <dt className="text-2xl font-medium text-ink">{stat.value}</dt>
+            <div key={stat.value} className="grid gap-x-8 gap-y-2 sm:grid-cols-[13rem_1fr]">
+              <dt className="text-4xl font-medium tracking-[-0.03em] text-brand-600">
+                {stat.value}
+              </dt>
               <dd>
-                <p className="text-lg text-ink">{stat.label}</p>
-                <p className="mt-1 text-sm text-muted">{stat.source}</p>
+                <p className="text-lg leading-snug text-ink">{stat.label}</p>
+                <p className="mt-1.5 text-sm text-muted">{stat.source}</p>
               </dd>
             </div>
           ))}
@@ -205,11 +208,12 @@ export default function WhatsAppAiLandingPage() {
       <Section
         headingId="passos-heading"
         title="Como é a implantação"
+        layout="top"
         description={
           <p>Configuramos o fluxo, a IA e o CRM junto com você.</p>
         }
       >
-        <DetailList as="ol" items={STEPS} />
+        <DetailList as="ol" items={STEPS} columns={3} />
       </Section>
 
       <Section
@@ -219,13 +223,13 @@ export default function WhatsAppAiLandingPage() {
         layout="top"
         tone="wash"
       >
-        <div className="grid border border-line bg-white max-lg:divide-y lg:grid-cols-2 lg:divide-x divide-line">
+        <div className="grid gap-4 lg:grid-cols-2">
           {PLANS.map((plan) => (
-            <div key={plan.name} className="flex flex-col p-6 sm:p-8">
+            <div key={plan.name} className="flex flex-col rounded-3xl bg-white p-7 sm:p-10">
               <h3 className="text-2xl font-medium text-ink">{plan.name}</h3>
               <p className="mt-2 leading-relaxed">{plan.description}</p>
               <p className="mt-6 text-ink">
-                <span className="text-4xl font-semibold tracking-tight">
+                <span className="text-5xl font-medium tracking-[-0.03em]">
                   {plan.monthly}
                 </span>{" "}
                 por mês
@@ -233,7 +237,7 @@ export default function WhatsAppAiLandingPage() {
               <p className="mt-2">
                 Implantação: {plan.setup}, {plan.setupNote}
               </p>
-              <ul className="mt-6 mb-8 flex-1 list-disc space-y-2 pl-5 marker:text-field">
+              <ul className="mt-6 mb-8 flex-1 list-disc space-y-2 pl-5 marker:text-brand-600">
                 {plan.features.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
@@ -260,7 +264,6 @@ export default function WhatsAppAiLandingPage() {
         id="diagnostico"
         headingId="diagnostico-heading"
         title="Peça um diagnóstico do seu atendimento"
-        tone="wash"
         description={
           <p>
             É gratuito. Analisamos como sua empresa atende hoje e mostramos como

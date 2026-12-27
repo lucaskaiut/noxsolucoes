@@ -80,10 +80,11 @@ public/
 O site evita os clichês de página gerada por IA. Ao criar ou editar uma página:
 
 **Visual**
+- Cantos generosos (`rounded-3xl` em painéis, `rounded-full` em botões) e nenhuma linha divisória: quem separa é o espaço e a cor de fundo.
+- Cor da marca em áreas grandes: `night`, `brand-600`, `tint` e `wash`, com o símbolo da logo (`Eclipse`) recortado ao fundo.
+- Telas reais dos sistemas em painéis na cor de cada produto (`ProductShot`, campo `color` do case).
 - Título alinhado à esquerda, sem rótulo ("eyebrow") nem pílula acima dele.
-- Listas em linhas (`DetailList`) no lugar de grades de cards iguais com ícone.
-- Roxo (`brand-600`, o da logo) só em botões e links. Sem gradiente, sombra, vidro ou animação de entrada.
-- Prova é tela real de sistema, não número solto ("10+ projetos").
+- Sem grade de cards iguais com ícone, texto em gradiente ou número solto ("10+ projetos").
 
 **Texto**
 - Dizer o que é feito e como. Se a frase serve para qualquer empresa de software, cortar.
@@ -147,7 +148,7 @@ porque a versão sem `www` responde 308.
 Todo o conteúdo de cases vive em `src/lib/case-studies.ts`. Para publicar um novo case:
 
 1. Adicione a imagem de capa em `public/images/` (screenshot 1918×912 ou proporção próxima).
-2. Adicione um novo objeto `CaseStudy` ao array `caseStudies` em `src/lib/case-studies.ts`, preenchendo slug, título, tagline, categoria, descrições, desafio, solução, resultados, tecnologias, keywords e `publishedAt`.
+2. Adicione um novo objeto `CaseStudy` ao array `caseStudies` em `src/lib/case-studies.ts`, preenchendo slug, título, tagline, categoria, descrições, desafio, solução, resultados, tecnologias, keywords, `color` (fundo do painel da tela) e `publishedAt`.
 
 Opcional: preencha `gallery` (`[{ src, caption }]`, imagens 1920×1200) para exibir a seção "Telas do sistema" na página do case.
 
@@ -159,7 +160,7 @@ Nada mais é necessário. Automaticamente o novo case:
 - dispara os **eventos de analytics**: `view_case` ao abrir a página, `generate_lead` no pedido de orçamento e `contact` no botão de WhatsApp (motor em `src/analytics/`);
 - é **indexável** por buscadores e LLMs (SSG + dados estruturados). Opcional: citar o case em `public/llms.txt`.
 
-Para exibir também na home, inclua o slug em `featuredCaseSlugs` (com imagem) ou um item em `otherProjects` (só texto), em `src/lib/data.ts`.
+Para exibir também na home, inclua o slug em `featuredCaseSlugs`, em `src/lib/data.ts`.
 
 ## Deploy
 

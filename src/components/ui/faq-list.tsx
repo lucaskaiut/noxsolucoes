@@ -6,14 +6,19 @@ interface FaqListProps {
 
 export function FaqList({ items }: FaqListProps) {
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="space-y-2">
       {items.map((item) => (
-        <details key={item.question} className="group">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-medium text-ink hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
+        <details
+          key={item.question}
+          className="group rounded-2xl bg-wash transition-colors open:bg-tint hover:bg-tint"
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl px-5 py-5 text-lg font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:px-7 [&::-webkit-details-marker]:hidden">
             {item.question}
-            <ChevronDownIcon className="mt-1.5 h-4 w-4 shrink-0 text-muted transition-transform duration-150 group-open:rotate-180" />
+            <ChevronDownIcon className="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-180" />
           </summary>
-          <p className="max-w-prose pb-6 leading-relaxed">{item.answer}</p>
+          <p className="max-w-prose px-5 pb-6 leading-relaxed sm:px-7">
+            {item.answer}
+          </p>
         </details>
       ))}
     </div>

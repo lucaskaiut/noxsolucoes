@@ -25,12 +25,12 @@ export function Section({
     <div className={layout === "top" ? "max-w-2xl" : undefined}>
       <h2
         id={headingId}
-        className="text-3xl font-semibold tracking-tight text-balance text-ink"
+        className="text-3xl font-medium tracking-[-0.03em] text-balance text-ink sm:text-[2.75rem] sm:leading-[1.1]"
       >
         {title}
       </h2>
       {description ? (
-        <div className="mt-4 max-w-prose text-base leading-relaxed">
+        <div className="mt-5 max-w-prose text-lg leading-relaxed">
           {description}
         </div>
       ) : null}
@@ -41,18 +41,18 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`scroll-mt-16 py-16 sm:py-20 ${tone === "wash" ? "bg-wash" : ""}`}
+      className={`scroll-mt-16 py-16 sm:py-24 ${tone === "wash" ? "mx-2 rounded-[2rem] bg-wash sm:mx-4 sm:rounded-[2.5rem]" : ""}`}
     >
       <Container>
         {layout === "side" ? (
-          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_2fr]">
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[2fr_3fr]">
             {heading}
             <div className="min-w-0">{children}</div>
           </div>
         ) : (
           <>
             {heading}
-            <div className="mt-10">{children}</div>
+            <div className="mt-12">{children}</div>
           </>
         )}
       </Container>

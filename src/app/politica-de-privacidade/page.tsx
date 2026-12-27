@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 function PolicySection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
-      <h2 className="text-xl font-semibold tracking-tight text-ink">{title}</h2>
+      <h2 className="text-xl font-medium tracking-tight text-ink">{title}</h2>
       <div className="mt-3 space-y-3 text-base leading-relaxed text-body">{children}</div>
     </section>
   );
@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
             <Breadcrumb current={pageTitle} />
 
             <div className="mt-10 max-w-3xl">
-              <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+              <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">
                 {pageTitle}
               </h1>
               <p className="mt-4 text-sm text-muted">Atualizada em {updatedAt}.</p>

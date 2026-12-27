@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
+import { CaseCard } from "@/components/sections/case-card";
 import { Contact } from "@/components/sections/contact";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Container } from "@/components/ui/container";
-import { quietLinkClassName } from "@/components/ui/link-styles";
 import { caseStudies } from "@/lib/case-studies";
 import { buildCasesListJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -51,7 +49,7 @@ export default function CasesPage() {
       <div className="pt-24 pb-16 sm:pt-28 sm:pb-20">
         <Container>
           <Breadcrumb current="Cases" />
-          <h1 className="mt-10 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl">
+          <h1 className="mt-10 max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.035em] text-balance text-ink sm:text-5xl">
             Sistemas que a Nox desenvolveu
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed">
@@ -59,33 +57,21 @@ export default function CasesPage() {
             mudou na operação.
           </p>
 
-          <ul className="mt-14 divide-y divide-line border-t border-line">
-            {caseStudies.map((caseStudy) => (
+          <ul className="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-2">
+            {caseStudies.map((caseStudy, index) => (
               <li
                 key={caseStudy.slug}
-                className="grid gap-x-12 gap-y-5 py-10 lg:grid-cols-[3fr_2fr] lg:items-center"
+                className={index === 0 ? "md:col-span-2" : undefined}
               >
-                <Image
-                  src={caseStudy.coverImage}
-                  alt={`Tela do ${caseStudy.title}`}
-                  width={1920}
-                  height={912}
-                  className="w-full rounded border border-line"
-                  sizes="(max-width: 1024px) 100vw, 624px"
+                <CaseCard
+                  caseStudy={caseStudy}
+                  headingLevel="h2"
+                  sizes={
+                    index === 0
+                      ? "(max-width: 1152px) 90vw, 960px"
+                      : "(max-width: 768px) 90vw, 500px"
+                  }
                 />
-                <article>
-                  <h2 className="text-2xl font-medium text-ink">
-                    <Link
-                      href={`/cases/${caseStudy.slug}`}
-                      className={quietLinkClassName}
-                    >
-                      {caseStudy.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-3 leading-relaxed">
-                    {caseStudy.shortDescription}
-                  </p>
-                </article>
               </li>
             ))}
           </ul>
