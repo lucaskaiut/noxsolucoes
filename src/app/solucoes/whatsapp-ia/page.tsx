@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 const PAGE_PATH = "/solucoes/whatsapp-ia";
 const META_TITLE = "Atendimento WhatsApp com IA + CRM em até 7 Dias";
 const META_DESCRIPTION =
-  "Implantamos seu atendimento oficial no WhatsApp com inteligência artificial e Toth CRM em até 7 dias. Responda leads em menos de 1 minuto, 24h por dia, com transcrição de áudio e follow-up automático.";
+  "Implantamos seu atendimento oficial no WhatsApp com inteligência artificial e CRM em até 7 dias. Responda leads em menos de 1 minuto, 24h por dia, com transcrição de áudio e follow-up automático.";
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     "crm para whatsapp",
     "api oficial whatsapp business",
     "automação whatsapp empresas",
-    "toth crm",
     "follow-up automático whatsapp",
   ],
   alternates: {
@@ -74,7 +73,7 @@ const STEPS = [
     label: "Dias 3 a 5",
     title: "Implantação",
     description:
-      "Conectamos a API oficial da Meta, configuramos o Toth CRM e treinamos o agente de IA para texto e áudio.",
+      "Conectamos a API oficial da Meta, configuramos o CRM e treinamos o agente de IA para texto e áudio.",
   },
   {
     label: "Dias 6 e 7",
@@ -92,7 +91,7 @@ const PLANS = [
     monthly: "R$ 497",
     description: "Para clínicas e empresas de serviços com equipe enxuta.",
     features: [
-      "Até 5 atendentes simultâneos no Toth CRM",
+      "Até 5 atendentes simultâneos no CRM",
       "1 número oficial na API do WhatsApp Business (Meta)",
       "1 agente de IA treinado no seu negócio, com transcrição de áudio",
       "Funil Kanban de atendimento e vendas",
@@ -107,7 +106,7 @@ const PLANS = [
     monthly: "R$ 897",
     description: "Para quem tem vários funis, unidades ou mais volume de atendimento.",
     features: [
-      "Até 12 atendentes simultâneos no Toth CRM",
+      "Até 12 atendentes simultâneos no CRM",
       "Conexão oficial na API do WhatsApp Business (Meta)",
       "Até 3 funis e agentes de IA especializados",
       "Transcrição de áudio e passagem da IA para um atendente",
@@ -131,7 +130,7 @@ const FAQS = [
   {
     question: "E quando o cliente quer falar com uma pessoa?",
     answer:
-      "A conversa passa para a sua equipe dentro do Toth CRM, com o histórico e os dados já coletados. O atendente continua de onde a IA parou, sem repetir perguntas.",
+      "A conversa passa para a sua equipe dentro do CRM, com o histórico e os dados já coletados. O atendente continua de onde a IA parou, sem repetir perguntas.",
   },
   {
     question: "Existe multa de fidelidade?",
@@ -171,7 +170,7 @@ export default function WhatsAppAiLandingPage() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">
             Em até 7 dias, colocamos no ar o atendimento da sua empresa na API
-            oficial do WhatsApp, com um agente de IA e o Toth CRM. Nós fazemos
+            oficial do WhatsApp, com um agente de IA e um CRM. Nós fazemos
             toda a configuração.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

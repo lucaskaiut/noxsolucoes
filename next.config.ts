@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/cases/webraster", destination: "/cases/vigia", permanent: true },
+      { source: "/cases/toth-crm", destination: "/cases", permanent: true },
     ];
   },
   async rewrites() {

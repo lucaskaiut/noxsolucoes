@@ -89,7 +89,7 @@ export const technologies: string[] = [
 ];
 
 /** Cases com imagem na home. O texto vem de `case-studies.ts`. */
-export const featuredCaseSlugs = ["eywa", "vigia", "toth-crm", "ematricula"] as const;
+export const featuredCaseSlugs = ["eywa", "vigia", "vulcano", "ematricula"] as const;
 
 export interface Faq {
   question: string;

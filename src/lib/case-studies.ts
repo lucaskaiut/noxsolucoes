@@ -159,47 +159,6 @@ export const caseStudies: CaseStudy[] = [
     publishedAt: "2026-03-10",
   },
   {
-    slug: "toth-crm",
-    title: "Toth CRM",
-    tagline: "CRM com IA integrada ao WhatsApp",
-    category: "CRM · Inteligência Artificial",
-    shortDescription:
-      "CRM de gestão de leads com funil Kanban, automações comerciais e agentes de inteligência artificial que atendem clientes diretamente no WhatsApp.",
-    description:
-      "O Toth CRM é para equipes comerciais que vendem pelo WhatsApp. Ele organiza os leads em funis Kanban, registra todo o histórico de conversas e permite criar automações de follow-up e distribuição de leads entre vendedores. Um agente de inteligência artificial responde os novos contatos em segundos, faz as perguntas de qualificação, registra as respostas no CRM e passa a conversa para um vendedor. As conversas acontecem em tempo real dentro do próprio sistema, via WebSocket, sem alternar entre ferramentas.",
-    challenge:
-      "Equipes comerciais perdiam vendas por demora no primeiro atendimento e por falta de organização dos leads que chegavam pelo WhatsApp. As conversas ficavam no celular de cada vendedor, sem histórico comum nem critério de distribuição, e o gestor não enxergava o funil. Leads esfriavam antes de receber resposta e o follow-up dependia da memória de cada um.",
-    solution:
-      "Construímos um CRM com atendimento em tempo real integrado ao WhatsApp via Evolution API, funil Kanban configurável e agentes de IA treinados no contexto do negócio. A IA faz o primeiro atendimento em segundos, qualifica e categoriza o lead e aciona o vendedor certo. Follow-ups, mudanças de etapa e alertas são automáticos, e o gestor acompanha a conversão em painéis.",
-    results: [
-      "Primeiro atendimento em segundos, a qualquer hora, com agente de IA",
-      "Histórico de todas as conversas em um só lugar",
-      "Toda a equipe trabalha no mesmo funil de vendas",
-      "Follow-up automático para nenhum lead depender da memória de alguém",
-      "Gestores acompanham conversão por etapa em tempo real",
-    ],
-    technologies: [
-      "Laravel",
-      "React",
-      "WebSocket",
-      "Evolution API",
-      "OpenAI",
-      "MySQL",
-      "Redis",
-    ],
-    coverImage: "/images/toth-crm.png",
-    color: "#cfd4f6",
-    keywords: [
-      "CRM com inteligência artificial",
-      "CRM integrado ao WhatsApp",
-      "agente de IA para vendas",
-      "gestão de leads",
-      "funil de vendas Kanban",
-      "automação comercial",
-    ],
-    publishedAt: "2026-01-20",
-  },
-  {
     slug: "vulcano",
     title: "Vulcano",
     tagline: "Gestão de RH e aprovações para empresas com colaboradores PJ",

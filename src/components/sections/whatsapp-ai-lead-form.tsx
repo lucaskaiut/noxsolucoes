@@ -28,7 +28,12 @@ const VOLUMES = [
   "Mais de 150 contatos por dia",
 ] as const;
 
-export function WhatsAppAiLeadForm() {
+interface WhatsAppAiLeadFormProps {
+  /** Página de um setor só: fixa o segmento e esconde a pergunta. */
+  segment?: string;
+}
+
+export function WhatsAppAiLeadForm({ segment }: WhatsAppAiLeadFormProps) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -43,8 +48,8 @@ export function WhatsAppAiLeadForm() {
     const ref = generateLeadRef();
 
     const message = [
-      "Solicitação de diagnóstico gratuito — Oferta WhatsApp + IA (Toth CRM)",
-      `Segmento: ${data.segment || "Não informado"}`,
+      "Solicitação de diagnóstico gratuito — Oferta WhatsApp + IA",
+      `Segmento: ${segment || data.segment || "Não informado"}`,
       `Volume aproximado: ${data.volume || "Não informado"}`,
     ].join("\n");
 
@@ -127,7 +132,7 @@ export function WhatsAppAiLeadForm() {
             required
             maxLength={120}
             autoComplete="organization"
-            placeholder="Nome da clínica ou empresa"
+            placeholder="Nome da empresa"
             className={inputClassName}
           />
         </div>
@@ -148,28 +153,30 @@ export function WhatsAppAiLeadForm() {
             className={inputClassName}
           />
         </div>
-        <div>
-          <label htmlFor="wa-lead-segment" className={labelClassName}>
-            Segmento
-          </label>
-          <select
-            id="wa-lead-segment"
-            name="segment"
-            required
-            defaultValue=""
-            className={inputClassName}
-          >
-            <option value="" disabled>
-              Selecione…
-            </option>
-            {SEGMENTS.map((segment) => (
-              <option key={segment} value={segment}>
-                {segment}
+        {segment ? null : (
+          <div>
+            <label htmlFor="wa-lead-segment" className={labelClassName}>
+              Segmento
+            </label>
+            <select
+              id="wa-lead-segment"
+              name="segment"
+              required
+              defaultValue=""
+              className={inputClassName}
+            >
+              <option value="" disabled>
+                Selecione…
               </option>
-            ))}
-          </select>
-        </div>
-        <div>
+              {SEGMENTS.map((segment) => (
+                <option key={segment} value={segment}>
+                  {segment}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        <div className={segment ? "sm:col-span-2" : undefined}>
           <label htmlFor="wa-lead-volume" className={labelClassName}>
             Volume aproximado de contatos/dia
           </label>

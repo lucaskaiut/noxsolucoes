@@ -6,6 +6,7 @@ export class StaticRoutesProvider implements SitemapRoutesProvider {
     return Promise.resolve([
       { url: "/", changefreq: "monthly", priority: 1 },
       { url: "/solucoes/whatsapp-ia", changefreq: "monthly", priority: 0.9 },
+      { url: "/solucoes/energia-solar", changefreq: "monthly", priority: 0.9 },
       ...serviceLinks.map<SitemapUrl>((service) => ({
         url: service.href,
         changefreq: "monthly",

@@ -97,7 +97,7 @@ export const systemDevelopmentLanding = {
         "Construímos em etapas combinadas, e você valida cada uma falando direto com quem desenvolve.",
     },
   ],
-  caseSlugs: ["vigia", "vulcano", "toth-crm"],
+  caseSlugs: ["vigia", "vulcano", "ematricula"],
   contactForm: {
     linkLabel: "Prefiro enviar uma mensagem",
     title: "Conte o que você precisa",
