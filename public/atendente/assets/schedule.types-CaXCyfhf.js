@@ -1,0 +1,1 @@
+var e={scheduled:`A confirmar`,confirmed:`Confirmada`,done:`Realizada`,cancelled:`Cancelada`},t=[`Domingo`,`Segunda`,`Terça`,`Quarta`,`Quinta`,`Sexta`,`Sábado`];export{t as n,e as t};

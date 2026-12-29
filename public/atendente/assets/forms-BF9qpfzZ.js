@@ -1,0 +1,1 @@
+function e(e,t){for(let[n,r]of Object.entries(t.fieldErrors))e.setError(n,{type:`server`,message:r[0]})}export{e as t};

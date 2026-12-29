@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
     return [
       // Protótipo navegável do HabitaFlow (HTML estático em public/habitaflow)
       { source: "/habitaflow", destination: "/habitaflow/index.html" },
+      // Demonstração do Nox Atendente (build do projeto nox-atendente em public/atendente)
+      { source: "/atendente/:path*", destination: "/atendente/index.html" },
     ];
   },
 };
