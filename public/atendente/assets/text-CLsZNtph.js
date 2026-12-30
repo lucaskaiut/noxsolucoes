@@ -1,0 +1,1 @@
+var e=e=>e.charAt(0).toUpperCase()+e.slice(1),t=(e,t=/[,\n]/)=>[...new Set(e.split(t).map(e=>e.trim()).filter(Boolean))];export{t as n,e as t};

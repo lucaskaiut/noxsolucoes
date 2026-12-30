@@ -1,1 +1,0 @@
-import{r as e}from"./http-D1pzaV4s.js";import{r as t}from"./permissions-teHScYnY.js";import{t as n}from"./useIsUmbrellaTenant-Cq2nxhAn.js";function r(){let r=e(e=>e.permissions),i=n();return{permissions:r,can:e=>t(e)&&!i?!1:r.includes(e),canAny:e=>e.some(e=>t(e)&&!i?!1:r.includes(e))}}export{r as t};

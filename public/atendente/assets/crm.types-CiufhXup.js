@@ -1,1 +1,0 @@
-var e=[`Anúncio no Google`,`Instagram`,`Calculadora do site`,`Indicação`,`WhatsApp direto`],t=[`Casa`,`Comércio`,`Propriedade rural`,`Condomínio`,`Indústria`],n=[`Achou caro`,`Fechou com outra empresa`,`Parou de responder`,`Telhado ou local inadequado`,`Fora da região atendida`,`Desistiu por enquanto`];export{n,t as r,e as t};
