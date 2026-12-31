@@ -1,0 +1,1 @@
+function e(e){let t=e%60;return[e>=60&&`${Math.floor(e/60)} h`,t>0&&`${t} min`].filter(Boolean).join(` `)}export{e as t};
