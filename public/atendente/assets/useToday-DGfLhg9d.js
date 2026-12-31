@@ -1,0 +1,1 @@
+import{t}from"./useQuery-BB--xINQ.js";import{t as e}from"./query-keys-BtKGZSZk.js";import{t as n}from"./dashboard.service-TecwHUSd.js";function r(){return t({queryKey:e.today,queryFn:n.today,refetchInterval:1e4})}export{r as t};
