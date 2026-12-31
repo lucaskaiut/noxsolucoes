@@ -1,0 +1,1 @@
+import{t}from"./http-C2YtRD0S.js";var e={async today(){return(await t.get(`/dashboard/today`)).data.data},async alerts(){return(await t.get(`/dashboard/alerts`)).data.data}};export{e as t};

@@ -1,0 +1,1 @@
+import{t}from"./useQuery-k-Y7bPA1.js";import{t as e}from"./query-keys-DawWF3jt.js";import{t as n}from"./dashboard.service-8efMaz24.js";function r(){return t({queryKey:e.today,queryFn:n.today,refetchInterval:1e4})}export{r as t};

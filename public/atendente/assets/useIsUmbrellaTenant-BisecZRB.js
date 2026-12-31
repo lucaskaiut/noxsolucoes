@@ -1,0 +1,1 @@
+import{n,r}from"./http-C2YtRD0S.js";function e(){let e=r(n=>n.tenant),t=r(n=>n.isMaster),i=r(n=>n.availableTenants),a=n(n=>n.selectedTenantId);if(t&&a){let n=i.find(n=>n.id===a);if(n)return!!n.is_umbrella}return!!e?.is_umbrella}export{e as t};

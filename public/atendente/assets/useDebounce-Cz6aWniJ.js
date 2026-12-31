@@ -1,0 +1,1 @@
+import{h as e,v as t}from"./toast.store-Cuu1uBI0.js";var n=t(e(),1);function r(e,t=350){let[r,i]=n.useState(e);return n.useEffect(()=>{let n=window.setTimeout(()=>i(e),t);return()=>window.clearTimeout(n)},[e,t]),r}export{r as t};
