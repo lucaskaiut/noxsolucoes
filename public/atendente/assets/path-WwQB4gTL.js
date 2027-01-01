@@ -1,0 +1,1 @@
+var e={clinica:`dental`,moveis:`furniture`,estetica:`aesthetics`},t=`/atendente/`.replace(/\/$/,``),n=/^\/(clinica|moveis|estetica)(?=\/|$)/.exec(window.location.pathname.slice(t.length))?.[1],r=n?e[n]:`solar`,i=n?`${t}/${n}`:t;export{r as n,i as t};
